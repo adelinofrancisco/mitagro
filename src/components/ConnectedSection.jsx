@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ArrowRight, Users, Sprout, MapPinned, Building2 } from 'lucide-react';
+import { ChevronDown, Users, Sprout, MapPinned, Building2 } from 'lucide-react';
 
 const facts = [
   { icon: Users, value: '296', title: 'Postos de trabalho', text: '62 colaboradores diretos e 234 indiretos, beneficiando cerca de 1.800 familiares.' },
@@ -35,7 +35,7 @@ const steps = [
   },
 ];
 
-export default function ConnectedSection({ onNavigate }) {
+export default function ConnectedSection() {
   const [open, setOpen] = useState(0);
 
   return (
@@ -93,17 +93,10 @@ export default function ConnectedSection({ onNavigate }) {
                 </li>
               ))}
             </ul>
-
-            <button
-              onClick={() => onNavigate('projetos')}
-              className="mt-8 inline-flex items-center gap-2 bg-harvest-500 hover:bg-harvest-400 text-agro-950 font-bold px-7 py-3.5 rounded-full transition"
-            >
-              Explore os nossos projetos <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
 
           {/* Desktop image stack */}
-          <div className="hidden lg:block relative aspect-[5/4] rounded-3xl overflow-hidden bg-agro-900 shadow-2xl">
+          <div className="hidden lg:block relative aspect-[4/3] rounded-3xl overflow-hidden bg-agro-900 shadow-2xl">
             {steps.map((s, i) => (
               <img
                 key={s.n}
