@@ -60,7 +60,7 @@ export default function AboutSection() {
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100">
               <img
-                src="/sobre nos.png"
+                src="/sobre-nos.png"
                 alt="Sobre a Mitagro"
                 className="w-full h-auto object-cover"
                 onError={(e) => {

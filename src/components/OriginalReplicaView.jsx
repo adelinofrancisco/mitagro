@@ -105,7 +105,7 @@ export default function OriginalReplicaView({ onReturnToRemodeled }) {
               </div>
 
               <div>
-                <img src="/sobre nos.png" alt="Sobre nós" className="rounded-lg shadow w-full h-auto object-cover" />
+                <img src="/sobre-nos.png" alt="Sobre nós" className="rounded-lg shadow w-full h-auto object-cover" />
               </div>
             </div>
           </div>
