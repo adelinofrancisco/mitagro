@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Search, ShoppingBag, MessageCircle, Check, Sparkles } from 'lucide-react';
-import { products, companyInfo } from '../data/mitagroData';
+import { Search } from 'lucide-react';
+import { products } from '../data/mitagroData';
 
-export default function ProductsSection({ onSelectProductForQuote }) {
+export default function ProductsSection() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -14,11 +14,6 @@ export default function ProductsSection({ onSelectProductForQuote }) {
                           product.description.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
   });
-
-  const getWhatsAppLink = (productName) => {
-    const text = `Olá equipa da Mitagro! Gostaria de consultar cotação e disponibilidade para fornecimento do produto: ${productName}.`;
-    return `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(text)}`;
-  };
 
   return (
     <section id="produtos" className="py-20 lg:py-28 bg-white relative">
@@ -91,34 +86,13 @@ export default function ProductsSection({ onSelectProductForQuote }) {
               </div>
 
               {/* Product Info */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold text-slate-900 font-heading">
-                    {product.name}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {product.description}
-                  </p>
-                </div>
-
-                {/* Specs Badge */}
-                <div className="pt-2 border-t border-slate-100">
-                  <div className="text-[11px] font-medium text-slate-500 bg-slate-50 rounded-lg p-2 flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-agro-600 shrink-0" />
-                    <span>{product.specs}</span>
-                  </div>
-                </div>
-
-                {/* WhatsApp Order Action */}
-                <a
-                  href={getWhatsAppLink(product.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 bg-agro-700 hover:bg-agro-800 text-white py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-sm hover:shadow transition active:scale-98"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Cotar via WhatsApp</span>
-                </a>
+              <div className="p-6 flex-1 space-y-2">
+                <h3 className="text-xl font-bold text-slate-900 font-heading">
+                  {product.name}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {product.description}
+                </p>
               </div>
             </div>
           ))}
