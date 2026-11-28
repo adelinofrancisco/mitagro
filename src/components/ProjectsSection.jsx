@@ -181,13 +181,10 @@ export default function ProjectsSection() {
               </div>
               <div className="space-y-1.5 md:border-l md:border-slate-200 md:pl-8">
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-agro-700">
-                  Hidrografia & Georreferência
+                  Hidrografia
                 </dt>
                 <dd className="text-sm sm:text-[15px] font-medium text-slate-800 leading-relaxed">
                   {fazendaVictoria.borders}
-                  <span className="block text-xs font-mono text-slate-500 mt-1">
-                    {fazendaVictoria.coordinates}
-                  </span>
                 </dd>
               </div>
               <div className="space-y-1.5 md:border-l md:border-slate-200 md:pl-8">
