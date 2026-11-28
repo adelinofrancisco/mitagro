@@ -122,8 +122,8 @@ export default function Hero({ onNavigate }) {
             <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/45 to-transparent" />
 
             <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pt-24 pb-32">
-              <div className="max-w-2xl space-y-5">
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading leading-[1.1]">{previousSlide.title}</h2>
+              <div className="max-w-3xl space-y-5">
+                <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold font-heading uppercase tracking-[0.01em] leading-[1.08]">{previousSlide.title}</h2>
                 <p className="text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">{previousSlide.text}</p>
               </div>
             </div>
@@ -157,11 +157,11 @@ export default function Hero({ onNavigate }) {
 
           {/* Staggered Floating Text Content */}
           <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pt-24 pb-32">
-            <div className="max-w-2xl space-y-6">
+            <div className="max-w-3xl space-y-6">
               
               {/* Main Headline */}
               <h1
-                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading leading-[1.1] text-white drop-shadow-lg animate-text-rise"
+                className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold font-heading uppercase tracking-[0.01em] leading-[1.08] text-white drop-shadow-lg animate-text-rise"
                 style={{ animationDelay: '180ms' }}
               >
                 {currentSlide.title}
