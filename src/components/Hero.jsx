@@ -1,0 +1,273 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowRight, Pause, Play, ChevronLeft, ChevronRight } from 'lucide-react';
+
+const SLIDE_MS = 6500;
+const TRANSITION_DURATION = 950;
+
+const slides = [
+  {
+    id: 'mitagro',
+    tab: 'Mitagro',
+    eyebrow: 'Agronegócio angolano desde 2014',
+    title: 'Cultivando parcerias, transformando comunidades',
+    text: 'Compramos, produzimos e distribuímos produtos agrícolas nacionais, ligando o planalto do Huambo às maiores redes comerciais de Angola.',
+    cta: { label: 'Conheça a Mitagro', target: 'sobre' },
+    image: '/images/A0038.jpg',
+  },
+  {
+    id: 'produtos',
+    tab: 'Produtos',
+    eyebrow: 'Hortícolas, cereais e frutas',
+    title: 'Produção fresca do campo para a sua prateleira',
+    text: 'Repolho, cebola, batata, milho, feijão, limão e abacate, selecionados com rigor e entregues com cadeia de frio às principais redes.',
+    cta: { label: 'Ver produtos', target: 'produtos' },
+    image: '/images/A0040.jpg',
+  },
+  {
+    id: 'pinduka',
+    tab: 'Projeto Pinduka',
+    eyebrow: '510 agricultores · 765 hectares',
+    title: 'Fomento que gera emprego e renda no campo',
+    text: 'Insumos de qualidade, assistência técnica no terreno e compra garantida da colheita para famílias camponesas do Huambo, Bié e Cuanza Sul.',
+    cta: { label: 'Conhecer o projeto', target: 'projetos' },
+    image: '/images/A0046.jpg',
+  },
+  {
+    id: 'servicos',
+    tab: 'Serviços',
+    eyebrow: 'Mecanização e irrigação moderna',
+    title: 'Soluções agrícolas completas para o seu campo',
+    text: 'Análise físico-química de solos, preparação, sementeira de precisão, colheita mecanizada e instalação de sistemas avançados de irrigação.',
+    cta: { label: 'Ver serviços', target: 'servicos' },
+    image: '/images/A0052.jpg',
+  },
+];
+
+export default function Hero({ onNavigate }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [prevIndex, setPrevIndex] = useState(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const transitionTimeoutRef = useRef(null);
+
+  const goTo = (targetIndex) => {
+    if (targetIndex === currentIndex || isTransitioning) return;
+
+    if (transitionTimeoutRef.current) {
+      clearTimeout(transitionTimeoutRef.current);
+    }
+
+    setPrevIndex(currentIndex);
+    setCurrentIndex(targetIndex);
+    setIsTransitioning(true);
+
+    transitionTimeoutRef.current = setTimeout(() => {
+      setIsTransitioning(false);
+      setPrevIndex(null);
+    }, TRANSITION_DURATION);
+  };
+
+  const prevSlide = () => {
+    const target = (currentIndex - 1 + slides.length) % slides.length;
+    goTo(target);
+  };
+
+  const nextSlide = () => {
+    const target = (currentIndex + 1) % slides.length;
+    goTo(target);
+  };
+
+  // Auto-advance
+  useEffect(() => {
+    if (paused || isTransitioning) return;
+    const timer = setTimeout(() => {
+      goTo((currentIndex + 1) % slides.length);
+    }, SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [currentIndex, paused, isTransitioning]);
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimeoutRef.current) {
+        clearTimeout(transitionTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const currentSlide = slides[currentIndex];
+  const previousSlide = prevIndex !== null ? slides[prevIndex] : null;
+
+  return (
+    <section id="inicio" className="relative bg-agro-950 text-white overflow-hidden select-none" aria-roledescription="carousel">
+      {/* Viewport frame: takes full screen height */}
+      <div className="relative isolate h-[100svh] min-h-[640px] max-h-[920px] overflow-hidden">
+
+        {/* 1. PREVIOUS SLIDE (Crossfading out softly without any lines) */}
+        {previousSlide && (
+          <div
+            key={`prev-slide-${prevIndex}`}
+            className="absolute inset-0 z-10 overflow-hidden animate-slide-exit pointer-events-none"
+            aria-hidden="true"
+          >
+            <div className="absolute inset-0 overflow-hidden">
+              <img
+                src={previousSlide.image}
+                alt=""
+                className="w-full h-full object-cover scale-105"
+              />
+            </div>
+            {/* Natural scrim + diminished bottom gradient */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-44 sm:h-52 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/45 to-transparent" />
+
+            <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pt-24 pb-32">
+              <div className="max-w-2xl space-y-5">
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading leading-[1.1]">{previousSlide.title}</h2>
+                <p className="text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">{previousSlide.text}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 2. CURRENT ACTIVE SLIDE (Clear, bright image with continuous video breathing zoom in/out) */}
+        <div
+          key={`current-slide-${currentIndex}`}
+          className={`absolute inset-0 z-20 overflow-hidden ${
+            prevIndex !== null ? 'animate-slide-enter' : ''
+          }`}
+          aria-hidden="false"
+        >
+          {/* Background image with Continuous Video Breathing Zoom (increases & decreases like 4K camera) */}
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src={currentSlide.image}
+              alt=""
+              className="w-full h-full object-cover animate-video-breathe"
+              style={{
+                animationPlayState: paused ? 'paused' : 'running',
+              }}
+            />
+          </div>
+
+          {/* Gradients: balanced left scrim for text + diminished smooth bottom gradient */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-44 sm:h-52 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/45 to-transparent" />
+
+          {/* Staggered Floating Text Content */}
+          <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pt-24 pb-32">
+            <div className="max-w-2xl space-y-6">
+              
+              {/* Main Headline */}
+              <h1
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading leading-[1.1] text-white drop-shadow-lg animate-text-rise"
+                style={{ animationDelay: '180ms' }}
+              >
+                {currentSlide.title}
+              </h1>
+
+              {/* Description text */}
+              <p
+                className="text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed font-light drop-shadow animate-text-rise"
+                style={{ animationDelay: '320ms' }}
+              >
+                {currentSlide.text}
+              </p>
+
+              {/* Action Buttons */}
+              <div
+                className="pt-2 flex flex-wrap gap-3 animate-text-rise"
+                style={{ animationDelay: '460ms' }}
+              >
+                <button
+                  onClick={() => onNavigate(currentSlide.cta.target)}
+                  className="inline-flex items-center gap-2 bg-agro-600 hover:bg-agro-500 text-white font-semibold px-7 py-3.5 rounded-full shadow-xl shadow-agro-600/40 transition hover:scale-105 active:scale-95"
+                >
+                  {currentSlide.cta.label}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => onNavigate('contactos')}
+                  className="inline-flex items-center gap-2 border border-white/70 hover:bg-white hover:text-agro-900 text-white font-semibold px-7 py-3.5 rounded-full backdrop-blur-sm transition hover:scale-105 active:scale-95 shadow-lg"
+                >
+                  Contacte-nos
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        {/* Carousel Arrow Controls */}
+        <button
+          onClick={prevSlide}
+          aria-label="Slide anterior"
+          className="hidden md:flex absolute z-30 left-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/35 hover:bg-white/30 backdrop-blur-md items-center justify-center transition border border-white/20 hover:scale-110 active:scale-95 text-white"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={nextSlide}
+          aria-label="Próximo slide"
+          className="hidden md:flex absolute z-30 right-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/35 hover:bg-white/30 backdrop-blur-md items-center justify-center transition border border-white/20 hover:scale-110 active:scale-95 text-white"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+      </div>
+
+      {/* 3. COMPACT BOTTOM CONTROLLERS: DISCREET, SMALL, MINIMALIST, WITH PAUSE BUTTON */}
+      <div className="absolute bottom-6 sm:bottom-8 inset-x-0 z-30 pointer-events-auto flex justify-center px-4">
+        <div className="w-full max-w-xs sm:max-w-md flex items-center justify-between gap-3 sm:gap-4">
+          
+          {/* Compact, fine progress lines (only 2px thin, shorter width) */}
+          <div className="flex-1 grid grid-cols-4 gap-2 sm:gap-3 items-center">
+            {slides.map((s, i) => {
+              const isActive = i === currentIndex;
+              return (
+                <button
+                  key={s.id}
+                  onClick={() => goTo(i)}
+                  aria-label={`Slide ${i + 1}: ${s.tab}`}
+                  className="group py-2 relative cursor-pointer focus:outline-none"
+                >
+                  {/* Subtle 2px progress track */}
+                  <div className="h-[2px] sm:h-[2.5px] rounded-full bg-white/35 group-hover:bg-white/60 overflow-hidden transition-colors">
+                    {isActive && (
+                      <span
+                        key={`progress-${currentIndex}-${paused}`}
+                        className="block h-full bg-harvest-400 animate-progress"
+                        style={{
+                          animationDuration: `${SLIDE_MS}ms`,
+                          animationPlayState: paused || isTransitioning ? 'paused' : 'running'
+                        }}
+                      />
+                    )}
+                    {i < currentIndex && (
+                      <span className="block h-full bg-white/75" />
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Compact pause/play button (w-8 h-8, subtle and discreet) */}
+          <button
+            onClick={() => setPaused(!paused)}
+            aria-label={paused ? 'Retomar carrossel' : 'Pausar carrossel'}
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md border border-white/30 hover:border-white/60 flex items-center justify-center text-white transition hover:scale-110 active:scale-95 shadow-md shrink-0"
+            title={paused ? 'Retomar' : 'Pausar'}
+          >
+            {paused ? (
+              <Play className="w-3 h-3 fill-white text-white ml-0.5" />
+            ) : (
+              <Pause className="w-3 h-3 fill-white text-white" />
+            )}
+          </button>
+
+        </div>
+      </div>
+    </section>
+  );
+}

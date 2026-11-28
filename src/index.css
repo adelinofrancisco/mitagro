@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  }
+}
+
+.gradient-overlay {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%);
+}
+
+.hero-pattern {
+  background-color: #0b2e1a;
+  background-image: radial-gradient(#15803d 1px, transparent 1px), radial-gradient(#15803d 1px, #0b2e1a 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+section[id] { scroll-margin-top: 72px; }
+
+/* 
+ * CINEMATIC VIDEO & SEAMLESS ENTRANCE ANIMATIONS
+ * 1. Zero horizontal line / cutting edges: uses smooth opacity dissolution + upward drift.
+ * 2. Video Breathe: organic, continuous zoom in and out like a real 4K drone camera.
+ */
+
+@keyframes videoCinematicBreathe {
+  0% {
+    transform: scale(1.0) translate(0%, 0%);
+  }
+  50% {
+    transform: scale(1.09) translate(-1.2%, -0.8%);
+  }
+  100% {
+    transform: scale(1.0) translate(0%, 0%);
+  }
+}
+
+@keyframes seamlessSlideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes seamlessSlideOutFade {
+  0% {
+    opacity: 1;
+    transform: scale(1.0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes textStaggerRise {
+  0% {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes tabDetailRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes bottomCardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+/* Reusable Animation Classes */
+.animate-video-breathe {
+  animation: videoCinematicBreathe 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-slide-enter {
+  animation: seamlessSlideUpFade 1.0s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-slide-exit {
+  animation: seamlessSlideOutFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-text-rise {
+  animation: textStaggerRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-tab-detail-rise {
+  animation: tabDetailRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-bottom-card-rise {
+  animation: bottomCardEntrance 1.0s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-video-breathe,
+  .animate-slide-enter,
+  .animate-slide-exit,
+  .animate-text-rise,
+  .animate-tab-detail-rise,
+  .animate-bottom-card-rise {
+    animation: none !important;
+  }
+}
+
+/* ================= Navbar micro-interactions ================= */
+@keyframes navItemIn {
+  0% { opacity: 0; transform: translateY(-10px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.nav-enter {
+  animation: navItemIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes navDotGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55), 0 0 6px 1px rgba(22, 163, 74, 0.45); }
+  50% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0), 0 0 10px 2px rgba(22, 163, 74, 0.25); }
+}
+.nav-dot {
+  animation: navDotGlow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-liquid, .nav-dot, .nav-enter, .animate-project-reveal, .animate-project-media, .partner-card-enter, .partner-logo-float {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ================= Partner Logo Animations ================= */
+@keyframes partnerCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes partnerLogoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.partner-card-enter {
+  animation: partnerCardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.partner-logo-float {
+  animation: partnerLogoFloat 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.group:hover .partner-logo-float {
+  animation-play-state: paused;
+}
+
+/* ================= Editorial Project Transitions ================= */
+@keyframes projectReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes projectMediaSettle {
+  0% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-project-reveal {
+  animation: projectReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-project-media {
+  animation: projectMediaSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
