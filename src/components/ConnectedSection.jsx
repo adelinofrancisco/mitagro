@@ -64,7 +64,7 @@ export default function ConnectedSection({ onNavigate }) {
         </div>
 
         {/* Accordion + image */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-12 lg:items-center">
           <div>
             <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-2">Como funciona o nosso ciclo</h3>
             <p className="text-slate-400 mb-8">Quatro etapas que garantem qualidade e escoamento.</p>
@@ -103,7 +103,7 @@ export default function ConnectedSection({ onNavigate }) {
           </div>
 
           {/* Desktop image stack */}
-          <div className="hidden lg:block relative aspect-[4/5] rounded-3xl overflow-hidden bg-agro-900">
+          <div className="hidden lg:block relative aspect-[5/4] rounded-3xl overflow-hidden bg-agro-900 shadow-2xl">
             {steps.map((s, i) => (
               <img
                 key={s.n}
