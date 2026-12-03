@@ -27,7 +27,7 @@ const slides = [
     id: 'fazenda',
     tab: 'Fazenda Victória',
     eyebrow: 'Bailundo · Província do Huambo',
-    title: 'Fazenda Victória: produção agroindustrial e ensaios',
+    title: 'Fazenda Victória: produção agrícola e ensaios',
     text: 'Cultivo mecanizado em larga escala, campos de experimentação de insumos e capacitação prática no planalto central angolano.',
     cta: { label: 'Conhecer os projetos', target: 'projetos' },
     image: '/images/A0040.jpg',

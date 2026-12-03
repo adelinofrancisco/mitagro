@@ -24,7 +24,7 @@ export const companyInfo = {
 
 export const fazendaVictoria = {
   name: "Fazenda Victória",
-  subtitle: "Pilar de Produção Agroindustrial e Capacitação Rural",
+  subtitle: "Pilar de Produção Agrícola e Capacitação Rural",
   logo: "/FAZENDA.png",
   image: "/SobreFVictoria.png",
   location: "Estrada Nacional 250, Comuna do Lunge, Município de Bailundo, Província do Huambo",
@@ -50,7 +50,7 @@ export const fazendaVictoria = {
     },
     {
       title: "Estágios Profissionais",
-      desc: "Integração de jovens estudantes e técnicos angolanos na prática agroindustrial moderna.",
+      desc: "Integração de jovens estudantes e técnicos angolanos na prática agrícola moderna.",
       icon: "Award"
     }
   ]

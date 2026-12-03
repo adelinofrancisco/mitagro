@@ -14,7 +14,7 @@ export default function AboutSection() {
             <span className="text-agro-700">agricultura nacional</span>
           </h2>
           <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-            Uma ponte estruturada entre o campo produtivo e as principais redes comerciais do país, combinando tecnologia agroindustrial com inclusão social.
+            Uma ponte estruturada entre o campo produtivo e as principais redes comerciais do país, combinando tecnologia agrícola com inclusão social.
           </p>
         </div>
 
