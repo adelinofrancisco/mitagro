@@ -6,7 +6,7 @@ export default function ProductsSection() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const categories = ['Todos', 'Hortícolas', 'Cereais', 'Frutas'];
+  const categories = ['Todos', 'Hortícolas', 'Frutas'];
 
   const filteredProducts = products.filter(product => {
     const matchesCategory = selectedCategory === 'Todos' || product.category === selectedCategory;
@@ -26,7 +26,7 @@ export default function ProductsSection() {
               Catálogo de <span className="text-agro-700">produtos agrícolas</span> Mitagro
             </h2>
             <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-              Cultivados com rigor técnico no planalto angolano e colhidos no ponto ótimo de frescura para abastecer retalhistas, supermercados e indústrias.
+              Cultivados com rigor técnico no planalto angolano e colhidos no ponto ótimo de frescura para abastecer retalhistas.
             </p>
           </div>
 

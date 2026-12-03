@@ -3,11 +3,10 @@ import { partners } from '../data/mitagroData';
 
 export default function PartnersSection() {
   const supermarketClients = partners.filter(p => !['PDAC', 'Carrinho Comércio', 'Acelera Agro'].includes(p.name));
-  const institutionalPartners = partners.filter(p => ['PDAC', 'Carrinho Comércio', 'Acelera Agro'].includes(p.name));
 
   return (
     <section className="py-16 bg-white border-y border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Supermarket Clients */}
         <div>
@@ -16,7 +15,7 @@ export default function PartnersSection() {
               Fornecemos para as principais redes de supermercados de Angola
             </h3>
             <p className="text-sm text-slate-500 max-w-sm">
-              Entrega direta a retalhistas, hipermercados e cadeias alimentares de alcance nacional.
+              Entrega direta a grocistas e retalhistas.
             </p>
           </div>
 
@@ -49,35 +48,6 @@ export default function PartnersSection() {
                 <span className="hidden text-[11px] font-bold text-slate-800 text-center">
                   {client.name}
                 </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Institutional & Strategic Partners */}
-        <div className="pt-8 border-t border-slate-100">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-            <h4 className="text-base font-bold text-slate-800 font-heading">
-              Parcerias Estratégicas & Fomento
-            </h4>
-            <span className="text-xs text-slate-500">Programas de desenvolvimento e inovação agrícola</span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12">
-            {institutionalPartners.map((partner, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-3 bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200 hover:border-harvest-400 transition"
-              >
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  className="h-10 w-auto object-contain"
-                />
-                <div>
-                  <div className="text-xs font-bold text-slate-900">{partner.name}</div>
-                  <div className="text-[10px] text-slate-500">{partner.type}</div>
-                </div>
               </div>
             ))}
           </div>

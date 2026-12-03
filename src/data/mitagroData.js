@@ -10,8 +10,8 @@ export const companyInfo = {
   email: "geral@mitagro.ao",
   addressLuanda: "Base Logística de Distribuição — Luanda, Angola",
   addressHuambo: "Base Logística de Beneficiamento Primário — Huambo, Angola",
-  aboutText1: "A Mitagro é uma empresa de direito e capital angolano que nasce em 2014, com o objetivo de comprar e distribuir produtos agrícolas nacionais em grande escala. Possui dois projetos essenciais que fornecem produtos à sua base logística de beneficiamento primário no Huambo, de onde são transportados à base logística em Luanda para beneficiamento final e distribuição aos clientes.",
-  aboutText2: "Os dois projetos têm impactado diretamente a vida das comunidades rurais, integrando as populações no mercado de trabalho na nossa Fazenda Victória e fomentando a produção sustentável através da entrega de insumos agrícolas e compra de produções no Projeto Pinduka.",
+  aboutText1: "A Mitagro é uma empresa de direito e capital angolano que nasce em 2014, com o objetivo de produzir e fomentar a producão agrícola  e distribuir produtos nacionais em grande escala. Possui dois projetos que fornecem produtos à sua base logística de beneficiamento primário no Huambo, de onde são transportados à base logística em Luanda para beneficiamento final e distribuição aos clientes.",
+  aboutText2: "Os dois projetos têm impactado diretamente a vida das comunidades rurais, integrando as populações no mercado de trabalho na nossa Fazenda Victória e fomentando a produção sustentável através da entrega de insumos agrícolas.",
   stats: [
     { label: "Colaboradores Diretos", value: "62", suffix: "+" },
     { label: "Colaboradores Indiretos", value: "234", suffix: "+" },
@@ -31,7 +31,7 @@ export const fazendaVictoria = {
   coordinates: "-12.380766, 16.063124",
   borders: "Rios Tchitonga e Esfinge",
   logisticsAdvantage: "A 28 km da estação ferroviária do Cachiungo ligada ao Corredor do Lobito",
-  description: "A Fazenda Victória está localizada estrategicamente no planalto central angolano. Todos os produtos cultivados atendem rigorosos padrões de qualidade e abastecem grandes redes de supermercados em todo o território nacional. Funciona também como centro de experimentos agronómicos e plataforma de suporte técnico ao Projeto Pinduka.",
+  description: "A Fazenda Victória está localizada estrategicamente no planalto central angolano. Todos os produtos cultivados atendem rigorosos padrões de qualidade e abastecem grandes redes de supermercados em todo o território nacional. Funciona também como centro de experimentos agronómicos e plataforma de suporte técnico e zona de blocos compactos.",
   pillars: [
     {
       title: "Produção Agrícola Industrial",
@@ -57,12 +57,12 @@ export const fazendaVictoria = {
 };
 
 export const projetoPinduka = {
-  name: "Projeto Pinduka",
+  name: "Blocos Compactos",
   subtitle: "Fomento Agrícola e Inclusão das Comunidades Camponesas",
   logo: "/logo_pinduka.png",
   startedYear: 2018,
-  coverage: "Províncias do Huambo, Bié e Cuanza Sul",
-  description: "Iniciado em 2018, o Projeto Pinduka é uma iniciativa de grande impacto socioeconómico que visa acelerar a produção de pequenos produtores rurais através do modelo de fomento com ciclo fechado.",
+  coverage: "Províncias do Huambo e Bié",
+  description: "Iniciado em 2018, os Blocos Compactos é uma iniciativa de grande impacto socioeconómico que visa acelerar a produção de pequenos produtores rurais através do modelo de fomento com ciclo fechado.",
   highlights: [
     { label: "Produtores Cadastrados", value: "510 agricultores" },
     { label: "Área Bruta Integrada", value: "765 hectares" },
@@ -79,8 +79,8 @@ export const projetoPinduka = {
     },
     {
       step: "02",
-      title: "Apoio Técnico Especializado",
-      desc: "Acompanhamento agronómico no campo desde o preparo da terra até ao ponto ideal de maturação.",
+      title: "Servicos de Mencanizacao",
+      desc: " ",
       icon: "UsersCheck"
     },
     {
@@ -91,8 +91,8 @@ export const projetoPinduka = {
     },
     {
       step: "04",
-      title: "Beneficiamento & Distribuição",
-      desc: "Transporte para a base logística no Huambo e escoamento rápido para as redes parceiras em Luanda.",
+      title: "Apoio Técnico Especializado",
+      desc: "Acompanhamento agronómico no campo desde o preparo da terra até ao ponto ideal de maturação.",
       icon: "Truck"
     }
   ]
@@ -140,20 +140,12 @@ export const products = [
     specs: "Acondicionado em caixas respiráveis"
   },
   {
-    id: "milho",
-    name: "Milho Verde",
-    category: "Cereais",
-    image: "/Produtos/milho-verde-.png",
-    description: "Espigas viçosas e doces com grãos bem preenchidos, perfeitas para consumo direto ou processamento.",
-    specs: "Fardos selecionados | Colheita diária"
-  },
-  {
-    id: "feijao",
-    name: "Feijão Manteiga",
-    category: "Cereais",
-    image: "/Produtos/feijao_manteiga.png",
-    description: "Grão limpo, com cozedura macia e sabor inconfundível, muito apreciado na mesa angolana.",
-    specs: "Sacos de 25 kg e 50 kg"
+    id: "cenoura",
+    name: "Cenoura",
+    category: "Hortícolas",
+    image: "/Produtos/cenoura.png",
+    description: "Cenoura fresca, tenra e de coloração intensa, cultivada com irrigação controlada e calibrada para o retalho.",
+    specs: "Sacos de 10 kg e 20 kg | Lavada e selecionada"
   },
   {
     id: "limao",
@@ -231,26 +223,23 @@ export const services = [
 ];
 
 export const partners = [
+  { name: "Shoprite", logo: "/parceiros/shoprite.png", type: "Grande Varejo" },
+  { name: "Kibabo", logo: "/parceiros/kibabo.png", type: "Supermercados" },
+  { name: "FresMart", logo: "/parceiros/fresMart.png", type: "Hortifrúti e Alimentos" },
   { name: "Alimenta Angola", logo: "/parceiros/AlimentaAngola.png", type: "Rede de Distribuição" },
   { name: "Maxi", logo: "/parceiros/maxi.png", type: "Supermercados" },
   { name: "AngoMart", logo: "/parceiros/AngoMart.png", type: "Hipermercados" },
-  { name: "Shoprite", logo: "/parceiros/shoprite.png", type: "Grande Varejo" },
-  { name: "Descontão", logo: "/parceiros/descontao.png", type: "Supermercados" },
   { name: "Kero", logo: "/parceiros/kero.png", type: "Hipermercados" },
-  { name: "FresMart", logo: "/parceiros/fresMart.png", type: "Hortifrúti e Alimentos" },
-  { name: "Kibabo", logo: "/parceiros/kibabo.png", type: "Supermercados" },
-  { name: "Carrinho Comércio", logo: "/parceiros/Carrinho_Comercio.png", type: "Parceiro Estratégico" },
-  { name: "PDAC", logo: "/parceiros/Logotipo_PDAC.png", type: "Desenvolvimento Agrícola" },
-  { name: "Acelera Agro", logo: "/parceiros/aceleraAgro.png", type: "Inovação no Agronegócio" }
+  { name: "Descontão", logo: "/parceiros/descontao.png", type: "Supermercados" }
 ];
 
 export const galleryImages = [
-  { url: "/images/A0038.jpg", title: "Operação Agrícola no Campo", desc: "Preparação mecanizada e nivelamento de parcelas no Huambo" },
-  { url: "/images/A0040.jpg", title: "Colheita de Hortícolas", desc: "Seleção rigorosa de repolho e produtos frescos" },
-  { url: "/images/A0042.jpg", title: "Fazenda Victória", desc: "Vista panorâmica dos campos de cultivo e infraestrutura" },
-  { url: "/images/A0046.jpg", title: "Projeto Pinduka em Ação", desc: "Equipa técnica em acompanhamento aos pequenos produtores" },
-  { url: "/images/A0050.jpg", title: "Triagem e Beneficiamento", desc: "Acondicionamento para distribuição logística rápida" },
-  { url: "/images/A0052.jpg", title: "Maquinaria e Irrigação", desc: "Equipamentos de alta tecnologia em funcionamento contínuo" },
-  { url: "/images/A0054.jpg", title: "Campos de Cultivo Fértil", desc: "Cultura verde viçosa pronta para o escoamento" },
-  { url: "/images/A0056.jpg", title: "Capacitação Comunitária", desc: "Formação técnica de famílias camponesas locais" }
+  { url: "/images/A0042.jpg", title: "Campos de Repolho Verde", desc: "Cultivo de repolho verde em larga escala no planalto do Huambo" },
+  { url: "/galeria/cebola-colheita.jpg", title: "Colheita de Cebola", desc: "Parcelas produtivas de cebola preparadas para seleção e cura" },
+  { url: "/galeria/batata-rena-colheita.jpg", title: "Colheita de Batata Rena", desc: "Batata rena fresca colhida diretamente do campo" },
+  { url: "/galeria/limao-colheita.jpg", title: "Pomar de Limão Fresco", desc: "Frutos cítricos cultivados sob rigoroso acompanhamento agronómico" },
+  { url: "/galeria/cenoura-colheita.jpg", title: "Colheita de Cenoura", desc: "Cenouras frescas selecionadas para o abastecimento comercial" },
+  { url: "/galeria/abacate-colheita.jpg", title: "Cultivo de Abacate", desc: "Produção frutícola colhida no ponto ideal de maturação" },
+  { url: "/galeria/batata-doce-colheita.jpg", title: "Colheita de Batata-doce", desc: "Raízes selecionadas em solos férteis do planalto central" },
+  { url: "/images/A0050.jpg", title: "Equipa no Campo — Repolho", desc: "Produtores e equipa técnica durante a colheita de repolho" }
 ];

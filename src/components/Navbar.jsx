@@ -8,10 +8,8 @@ const navLinks = [
   { path: '/sobre', label: 'Sobre nós' },
   { path: '/projetos', label: 'Projetos' },
   { path: '/produtos', label: 'Produtos' },
-  { path: '/servicos', label: 'Serviços' },
   { path: '/parceiros', label: 'Parceiros' },
   { path: '/galeria', label: 'Galeria' },
-  { path: '/contactos', label: 'Contactos' },
 ];
 
 // Spring-like easing used by every indicator

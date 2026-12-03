@@ -5,7 +5,6 @@ import { MessageCircle } from 'lucide-react';
 
 export default function PartnersPage() {
   const supermarketClients = partners.filter(p => !['PDAC', 'Carrinho Comércio', 'Acelera Agro'].includes(p.name));
-  const institutionalPartners = partners.filter(p => ['PDAC', 'Carrinho Comércio', 'Acelera Agro'].includes(p.name));
 
   const wa = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent('Olá equipa da Mitagro! Gostaria de falar sobre parceria comercial de fornecimento.')}`;
 
@@ -13,7 +12,7 @@ export default function PartnersPage() {
     <div>
       <PageHeader
         title="Nossos Parceiros e Clientes"
-        subtitle="Construímos relações sólidas com os maiores retalhistas e instituições de fomento agroindustrial em Angola."
+        subtitle="Construímos relações sólidas com os maiores retalhistas e grocistas em Angola."
         breadcrumb="Parceiros"
         bgImage="/images/A0050.jpg"
       />
@@ -64,39 +63,6 @@ export default function PartnersPage() {
                   <span className="text-[11px] font-semibold text-slate-400 mt-2 group-hover:text-agro-700 transition-colors duration-300">
                     {client.type}
                   </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Section: Institutional & Strategic Partners */}
-          <div className="pt-8">
-            <div className="grid lg:grid-cols-12 gap-6 items-end pb-8 mb-10 border-b border-slate-200">
-              <h2 className="lg:col-span-7 text-3xl sm:text-4xl font-bold text-slate-900 font-heading tracking-[-0.02em]">
-                Parcerias institucionais e de desenvolvimento
-              </h2>
-              <p className="lg:col-span-5 text-slate-600 text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-                Trabalhamos em conjunto com programas governamentais e líderes da agroindústria para capacitar o campo angolano.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-3 gap-8">
-              {institutionalPartners.map((partner, idx) => (
-                <div
-                  key={partner.name}
-                  style={{ animationDelay: `${idx * 80}ms` }}
-                  className="partner-card-enter bg-white p-8 rounded-2xl border border-slate-200/90 hover:border-agro-500/40 hover:-translate-y-1 hover:shadow-[0_16px_34px_-16px_rgba(22,101,52,0.18)] transition-all duration-300 space-y-4 group"
-                >
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    className="h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  />
-                  <h3 className="text-xl font-bold text-slate-900 font-heading pt-1">{partner.name}</h3>
-                  <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">{partner.type}</p>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Aliança estratégica orientada para o fortalecimento da produção nacional, assistência técnica e sustentabilidade das comunidades camponesas.
-                  </p>
                 </div>
               ))}
             </div>

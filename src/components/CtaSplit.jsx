@@ -12,7 +12,7 @@ export default function CtaSplit() {
             <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900">Parcerias à medida do seu negócio</h2>
             <p className="text-slate-600 text-lg">Fornecimento regular, qualidade calibrada e uma equipa pronta a apoiar a sua operação.</p>
             <ul className="space-y-3">
-              {['Fornecimento regular às redes de supermercados', 'Produtos selecionados e calibrados', 'Suporte comercial e técnico completo'].map((t) => (
+              {['Fornecimento regular a retalhistas e grocistas', 'Produtos selecionados e calibrados', 'Suporte comercial e técnico completo'].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-slate-800 font-medium">
                   <CheckCircle2 className="w-5 h-5 text-agro-600 shrink-0" /> {t}
                 </li>

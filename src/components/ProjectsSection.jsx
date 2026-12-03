@@ -10,9 +10,9 @@ const projectTabs = [
 
 const pindukaMetrics = [
   { value: '510', label: 'Agricultores cadastrados', detail: 'Modelo em ciclo fechado' },
-  { value: '765 ha', label: 'Área bruta integrada', detail: '120 ha de fomento intensivo' },
-  { value: '1.700', label: 'Empregos atuais', detail: '400 diretos e 1.300 indiretos' },
-  { value: '3.000', label: 'Meta em cruzeiro', detail: 'Empregos diretos previstos' },
+  { value: '850 ha', label: 'Área bruta integrada', detail: '120 ha de fomento intensivo' },
+  { value: '450', label: 'Empregos diretos', detail: '1.700 atuais diretos e 1.300 indiretos' },
+  { value: '24.000 t', label: 'Meta de producao', detail: 'Empregos diretos previstos' },
 ];
 
 export default function ProjectsSection() {

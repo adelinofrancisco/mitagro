@@ -8,7 +8,7 @@ export default function ProjectsPage() {
     <div>
       <PageHeader
         title="Projetos Estruturantes"
-        subtitle="Conheça a Fazenda Victória em Bailundo e o Projeto Pinduka com mais de 510 agricultores no Huambo, Bié e Cuanza Sul."
+        subtitle="Conheça a Fazenda Victória em Bailundo e os blocos compactos com mais de 150 agricultores no Huambo e Bié."
         breadcrumb="Projetos"
         bgImage="/images/A0046.jpg"
       />

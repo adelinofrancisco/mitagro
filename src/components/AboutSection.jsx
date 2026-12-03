@@ -90,7 +90,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Qualidade Garantida</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Processos padronizados de classificação e calibração para as exigências dos grandes retalhistas.
+                  Processos padronizados de classificação e calibração para as exigências dos grandes mercado.
                 </p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Impacto Comunitário</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Incentivo direto a famílias camponesas através de compra garantida e transferência de know-how.
+                Incentivo direto as famílias camponesas de através de capacitação e transferência de know-how e geração de renda as familias.
                 </p>
               </div>
             </div>
@@ -114,7 +114,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Logística de Ponta</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Agilidade e integridade no transporte Huambo-Luanda conectado ao Corredor do Lobito.
+                  Agilidade e integridade no transporte Huambo-Luanda e todo territorio nacional.
                 </p>
               </div>
             </div>
