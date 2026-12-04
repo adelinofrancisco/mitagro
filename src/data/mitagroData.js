@@ -10,13 +10,13 @@ export const companyInfo = {
   email: "geral@mitagro.ao",
   addressLuanda: "Base Logística de Distribuição — Luanda, Angola",
   addressHuambo: "Base Logística de Beneficiamento Primário — Huambo, Angola",
-  aboutText1: "A Mitagro é uma empresa de direito e capital angolano que nasce em 2014, com o objetivo de produzir e fomentar a producão agrícola  e distribuir produtos nacionais em grande escala. Possui dois projetos que fornecem produtos à sua base logística de beneficiamento primário no Huambo, de onde são transportados à base logística em Luanda para beneficiamento final e distribuição aos clientes.",
+  aboutText1: "A Mitagro é uma empresa de direito e capital angolano que nasce em 2014, com o objetivo de produzir, fomentar a produção agrícola e distribuir produtos nacionais em grande escala. Possui dois projetos que fornecem produtos à sua base logística de beneficiamento primário no Huambo, de onde são transportados à base logística em Luanda para beneficiamento final e distribuição aos clientes.",
   aboutText2: "Os dois projetos têm impactado diretamente a vida das comunidades rurais, integrando as populações no mercado de trabalho na nossa Fazenda Victória e fomentando a produção sustentável através da entrega de insumos agrícolas.",
   stats: [
     { label: "Colaboradores Diretos", value: "62", suffix: "+" },
     { label: "Colaboradores Indiretos", value: "234", suffix: "+" },
     { label: "Membros Familiares Beneficiados", value: "1.800", suffix: "+" },
-    { label: "Agricultores Cadastrados (Pinduka)", value: "510", suffix: "" },
+    { label: "Agricultores Cadastrados (Blocos Compactos)", value: "510", suffix: "" },
     { label: "Área de Fomento Agrícola", value: "765", suffix: " ha" },
     { label: "Anos de Experiência e Inovação", value: "10", suffix: " anos" },
   ]
@@ -31,7 +31,7 @@ export const fazendaVictoria = {
   coordinates: "-12.380766, 16.063124",
   borders: "Rios Tchitonga e Esfinge",
   logisticsAdvantage: "A 28 km da estação ferroviária do Cachiungo ligada ao Corredor do Lobito",
-  description: "A Fazenda Victória está localizada estrategicamente no planalto central angolano. Todos os produtos cultivados atendem rigorosos padrões de qualidade e abastecem grandes redes de supermercados em todo o território nacional. Funciona também como centro de experimentos agronómicos e plataforma de suporte técnico e zona de blocos compactos.",
+  description: "A Fazenda Victória está localizada estrategicamente no planalto central angolano. Todos os produtos cultivados atendem rigorosos padrões de qualidade e abastecem grandes redes de supermercados em todo o território nacional. Funciona também como centro de experimentos agronómicos e plataforma de suporte técnico na zona dos Blocos Compactos.",
   pillars: [
     {
       title: "Produção Agrícola Industrial",
@@ -56,17 +56,16 @@ export const fazendaVictoria = {
   ]
 };
 
-export const projetoPinduka = {
+export const blocosCompactos = {
   name: "Blocos Compactos",
   subtitle: "Fomento Agrícola e Inclusão das Comunidades Camponesas",
-  logo: "/logo_pinduka.png",
   startedYear: 2018,
   coverage: "Províncias do Huambo e Bié",
-  description: "Iniciado em 2018, os Blocos Compactos é uma iniciativa de grande impacto socioeconómico que visa acelerar a produção de pequenos produtores rurais através do modelo de fomento com ciclo fechado.",
+  description: "Iniciados em 2018, os Blocos Compactos constituem uma iniciativa de grande impacto socioeconómico que visa acelerar a produção de pequenos produtores rurais através do modelo de fomento em ciclo fechado.",
   highlights: [
     { label: "Produtores Cadastrados", value: "510 agricultores" },
     { label: "Área Bruta Integrada", value: "765 hectares" },
-    { label: "Área Intensiva de Fomento", value: "120 hectares (80 produtores de repolho/cebola/milho)" },
+    { label: "Área Intensiva de Fomento", value: "120 hectares (80 produtores de hortícolas)" },
     { label: "Geração de Emprego Atual", value: "400 diretos e 1.300 indiretos" },
     { label: "Meta em Cruzeiro", value: "Até 3.000 empregos diretos" }
   ],
@@ -79,8 +78,8 @@ export const projetoPinduka = {
     },
     {
       step: "02",
-      title: "Servicos de Mencanizacao",
-      desc: " ",
+      title: "Serviços de Mecanização",
+      desc: "Preparação mecanizada dos solos e apoio operacional às parcelas para maior produtividade no campo.",
       icon: "UsersCheck"
     },
     {
@@ -162,6 +161,14 @@ export const products = [
     image: "/Produtos/abacate.png",
     description: "Polpa cremosa de textura aveludada, rico em gorduras saudáveis e colhido no ponto exato de maturação.",
     specs: "Caixas alvéolo protetoras"
+  },
+  {
+    id: "ananas",
+    name: "Ananás",
+    category: "Frutas",
+    image: "/Produtos/ananas.png",
+    description: "Ananás doce e sumarento, cultivado em solo fértil e selecionado no ponto ideal de maturação.",
+    specs: "Caixas selecionadas"
   }
 ];
 

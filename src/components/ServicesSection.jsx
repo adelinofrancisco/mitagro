@@ -18,7 +18,7 @@ export default function ServicesSection() {
             <span className="text-agro-700">agronómicos</span>
           </h2>
           <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-            Na Mitagro, Lda, oferecemos soluções agrícolas completas, garantindo produtividade e sustentabilidade com equipamentos modernos e uma equipa especializada.
+            Na Mitagro, Lda., oferecemos soluções agrícolas completas, garantindo produtividade e sustentabilidade com equipamentos modernos e uma equipa especializada.
           </p>
         </div>
 

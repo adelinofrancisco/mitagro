@@ -9,8 +9,8 @@ const stories = [
     image: '/images/A0042.jpg',
   },
   {
-    tag: 'Projeto Pinduka',
-    title: '510 agricultores com compra garantida',
+    tag: 'Blocos Compactos',
+    title: 'Agricultores com compra garantida',
     text: 'Desde 2018, fornecemos insumos e acompanhamento técnico e escoamos a produção das famílias camponesas.',
     image: '/images/A0046.jpg',
   },

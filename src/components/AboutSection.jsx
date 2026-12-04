@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, Truck, Users, ShieldCheck, MapPin, Award, CheckCircle } from 'lucide-react';
+import { Building2, Users, ShieldCheck } from 'lucide-react';
 import { companyInfo } from '../data/mitagroData';
 
 export default function AboutSection() {
@@ -31,29 +31,6 @@ export default function AboutSection() {
             <p className="text-slate-700 leading-relaxed text-base">
               {companyInfo.aboutText2}
             </p>
-
-            {/* Logistics Infrastructure Cards */}
-            <div className="grid sm:grid-cols-2 gap-4 pt-4">
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-agro-400 transition hover:shadow-md">
-                <div className="w-10 h-10 rounded-xl bg-agro-700 text-white flex items-center justify-center mb-3">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-slate-900 text-base mb-1">Base Logística Huambo</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Beneficiamento primário, recepção e triagem das colheitas no planalto central angolano.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-agro-400 transition hover:shadow-md">
-                <div className="w-10 h-10 rounded-xl bg-harvest-600 text-white flex items-center justify-center mb-3">
-                  <Truck className="w-5 h-5" />
-                </div>
-                <h4 className="font-bold text-slate-900 text-base mb-1">Base Logística Luanda</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Beneficiamento final, acondicionamento sob cadeia fria e distribuição aos supermercados parceiros.
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Right: Infographic / Image Showcase */}
@@ -73,7 +50,7 @@ export default function AboutSection() {
                   <span className="text-xs bg-agro-800 text-agro-200 px-2 py-0.5 rounded">Angola</span>
                 </div>
                 <p className="text-sm text-slate-200 leading-relaxed">
-                  Conta com uma equipa de <strong className="text-harvest-400 font-bold">62 colaboradores directos</strong> e <strong className="text-harvest-400 font-bold">234 indirectos</strong>, beneficiando activamente cerca de <strong className="text-white font-bold">1.800 membros familiares</strong> no meio rural.
+                  Conta com uma equipa de <strong className="text-harvest-400 font-bold">62 colaboradores diretos</strong> e <strong className="text-harvest-400 font-bold">234 indiretos</strong>, beneficiando ativamente cerca de <strong className="text-white font-bold">1.800 membros familiares</strong> no meio rural.
                 </p>
               </div>
             </div>
@@ -90,7 +67,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Qualidade Garantida</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Processos padronizados de classificação e calibração para as exigências dos grandes mercado.
+                  Processos padronizados de classificação e calibração para as exigências dos grandes mercados.
                 </p>
               </div>
             </div>
@@ -102,7 +79,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Impacto Comunitário</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                Incentivo direto as famílias camponesas de através de capacitação e transferência de know-how e geração de renda as familias.
+                  Incentivo direto às famílias camponesas através de capacitação, transferência de conhecimento técnico e geração de renda local.
                 </p>
               </div>
             </div>
@@ -114,7 +91,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Logística de Ponta</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Agilidade e integridade no transporte Huambo-Luanda e todo territorio nacional.
+                  Agilidade e integridade no transporte Huambo–Luanda e em todo o território nacional.
                 </p>
               </div>
             </div>

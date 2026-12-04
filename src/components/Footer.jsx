@@ -14,7 +14,7 @@ const columns = [
     ],
   },
   {
-    title: 'Produtos & Serviços',
+    title: 'Produtos',
     items: [
       { label: 'Hortícolas e frutas', to: '/produtos' },
     ],
@@ -23,7 +23,6 @@ const columns = [
     title: 'Contactos',
     items: [
       { label: 'Fale connosco', to: '/contactos' },
-      { label: 'Pedido de cotação', to: '/contactos' },
       { label: companyInfo.phone1, href: `tel:${companyInfo.phone1.replace(/[^+\d]/g, '')}`, icon: Phone },
       { label: companyInfo.email, href: `mailto:${companyInfo.email}`, icon: Mail },
       { label: 'Bases no Huambo e em Luanda, Angola', icon: MapPin },

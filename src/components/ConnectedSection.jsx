@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { ChevronDown, Users, Sprout, MapPinned, Building2 } from 'lucide-react';
 
 const facts = [
-  { icon: Users, value: '900', title: 'Postos de trabalho', text: '62 colaboradores diretos e 234 indiretos, beneficiando cerca de 1.800 familiares.' },
-  { icon: Sprout, value: '150', title: 'Agricultores no Pinduka', text: 'Pequenos produtores cadastrados em 765 hectares, com compra da produção garantida.' },
+  { icon: Users, value: '3.900', title: 'Postos de trabalho', text: '900 trabalhadores diretos e 3.000 eventuais gerados no campo, beneficiando cerca de 4.050 famílias no total.' },
+  { icon: Sprout, value: '150', title: 'Agricultores nos Blocos Compactos', text: 'Pequenos produtores cadastrados em 765 hectares, com compra da produção garantida.' },
   { icon: MapPinned, value: '28 km', title: 'Do Corredor do Lobito', text: 'Fazenda Victória, em Bailundo, a poucos quilómetros da estação do Cachiungo.' },
   { icon: Building2, value: '2', title: 'Bases logísticas', text: 'Huambo para beneficiamento primário e Luanda para beneficiamento final e distribuição.' },
 ];
@@ -18,7 +18,7 @@ const steps = [
   {
     n: '02',
     title: 'Fomento a pequenos agricultores',
-    text: 'Fomento Através de blocos compactos, damos acompanhamento técnico e compramos a produção.',
+    text: 'Através dos Blocos Compactos, damos acompanhamento técnico e compramos a produção.',
     image: '/images/A0046.jpg',
   },
   {
@@ -30,7 +30,7 @@ const steps = [
   {
     n: '04',
     title: 'Distribuição a partir de Luanda',
-    text: 'O beneficiamento final e a entrega é feita a grocistas e retalhistas na base de Luanda.',
+    text: 'O beneficiamento final e a entrega a grocistas e retalhistas são feitos a partir da base de Luanda.',
     image: '/images/A0054.jpg',
   },
 ];

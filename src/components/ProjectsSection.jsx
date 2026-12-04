@@ -1,26 +1,23 @@
 import React, { useState, useRef, useLayoutEffect, useEffect, useCallback } from 'react';
-import { fazendaVictoria, projetoPinduka } from '../data/mitagroData';
+import { fazendaVictoria, blocosCompactos } from '../data/mitagroData';
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 const projectTabs = [
   { id: 'fazenda', index: '01', label: 'Fazenda Victória' },
-  { id: 'pinduka', index: '02', label: 'Projeto Pinduka' },
+  { id: 'blocos', index: '02', label: 'Blocos Compactos' },
 ];
 
-const pindukaMetrics = [
+const blocosMetrics = [
   { value: '510', label: 'Agricultores cadastrados', detail: 'Modelo em ciclo fechado' },
   { value: '850 ha', label: 'Área bruta integrada', detail: '120 ha de fomento intensivo' },
-  { value: '450', label: 'Empregos diretos', detail: '1.700 atuais diretos e 1.300 indiretos' },
-  { value: '24.000 t', label: 'Meta de producao', detail: 'Empregos diretos previstos' },
+  { value: '450', label: 'Empregos diretos', detail: 'Mais de 1.300 empregos indiretos' },
+  { value: '24.000 t', label: 'Meta de produção', detail: 'Volume anual previsto' },
 ];
 
 export default function ProjectsSection() {
-  const initialTab =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('tab') === 'pinduka'
-      ? 'pinduka'
-      : 'fazenda';
+  const tabParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
+  const initialTab = tabParam === 'blocos' || tabParam === 'pinduka' ? 'blocos' : 'fazenda';
 
   const [activeTab, setActiveTab] = useState(initialTab);
   const [focusedCol, setFocusedCol] = useState(0);
@@ -246,28 +243,26 @@ export default function ProjectsSection() {
         )}
 
         {/* ============================================================
-            TAB 2: PROJETO PINDUKA (3 Clean Bands: Intro -> Metrics -> Workflow)
+            TAB 2: BLOCOS COMPACTOS (3 Clean Bands: Intro -> Metrics -> Workflow)
            ============================================================ */}
-        {activeTab === 'pinduka' && (
-          <div key="tab-pinduka" className="animate-project-reveal space-y-16">
+        {activeTab === 'blocos' && (
+          <div key="tab-blocos" className="animate-project-reveal space-y-16">
 
             {/* Band 1: Clean Intro + Field Photography (Zero text clutter) */}
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <div className="lg:col-span-6 space-y-6">
-                <img
-                  src="/logo_pinduka.png"
-                  alt="Projeto Pinduka"
-                  className="h-10 w-auto object-contain"
-                />
+                <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-agro-700 bg-agro-50 px-3.5 py-1.5 rounded-full border border-agro-200">
+                  {blocosCompactos.name}
+                </span>
                 <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900 font-heading tracking-[-0.02em] leading-[1.18]">
-                  {projetoPinduka.subtitle}
+                  {blocosCompactos.subtitle}
                 </h3>
                 <p className="text-slate-600 text-base leading-[1.75]">
-                  {projetoPinduka.description}
+                  {blocosCompactos.description}
                 </p>
                 <div className="pt-1 text-sm text-slate-700">
                   <span className="text-slate-400 mr-2">Cobertura:</span>
-                  <strong className="font-semibold text-slate-900">{projetoPinduka.coverage}</strong>
+                  <strong className="font-semibold text-slate-900">{blocosCompactos.coverage}</strong>
                 </div>
               </div>
 
@@ -275,7 +270,7 @@ export default function ProjectsSection() {
                 <div className="rounded-2xl overflow-hidden bg-agro-950 aspect-[4/3] group shadow-[0_20px_50px_-24px_rgba(20,83,45,0.22)]">
                   <img
                     src="/images/A0046.jpg"
-                    alt="Equipa técnica e agricultores do Projeto Pinduka no campo"
+                    alt="Equipa técnica e agricultores dos Blocos Compactos no campo"
                     className="w-full h-full object-cover animate-project-media group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                 </div>
@@ -284,7 +279,7 @@ export default function ProjectsSection() {
 
             {/* Band 2: Clean Horizontal Metrics Strip (No repetition, generous breathing room) */}
             <dl className="grid grid-cols-2 lg:grid-cols-4 gap-8 py-9 border-y border-slate-200">
-              {pindukaMetrics.map((m, idx) => (
+              {blocosMetrics.map((m, idx) => (
                 <div
                   key={m.label}
                   className={`space-y-1.5 ${
@@ -312,7 +307,7 @@ export default function ProjectsSection() {
               </div>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 border-y border-slate-200 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-white">
-                {projetoPinduka.workflow.map((item, idx) => {
+                {blocosCompactos.workflow.map((item, idx) => {
                   const active = focusedCol === idx;
                   return (
                     <div

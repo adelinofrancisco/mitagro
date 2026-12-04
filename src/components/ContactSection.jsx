@@ -207,7 +207,7 @@ export default function ContactSection() {
                       >
                         <option value="Compra de Produtos">Compra de Produtos (Supermercado / Retalho)</option>
                         <option value="Serviços Mecanizados">Serviços Agrícolas / Mecanização</option>
-                        <option value="Parceria Projeto Pinduka">Parceria com o Projeto Pinduka</option>
+                        <option value="Parceria Blocos Compactos">Parceria com os Blocos Compactos</option>
                         <option value="Outro">Outro Assunto</option>
                       </select>
                     </div>
