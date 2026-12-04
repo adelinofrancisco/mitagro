@@ -251,9 +251,11 @@ export default function ProjectsSection() {
             {/* Band 1: Clean Intro + Field Photography (Zero text clutter) */}
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <div className="lg:col-span-6 space-y-6">
-                <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-agro-700 bg-agro-50 px-3.5 py-1.5 rounded-full border border-agro-200">
-                  {blocosCompactos.name}
-                </span>
+                <img
+                  src="/blocos_compactos.png"
+                  alt="Blocos Compactos"
+                  className="h-11 w-auto object-contain"
+                />
                 <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900 font-heading tracking-[-0.02em] leading-[1.18]">
                   {blocosCompactos.subtitle}
                 </h3>

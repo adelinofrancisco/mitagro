@@ -59,6 +59,7 @@ export const fazendaVictoria = {
 export const blocosCompactos = {
   name: "Blocos Compactos",
   subtitle: "Fomento Agrícola e Inclusão das Comunidades Camponesas",
+  logo: "/blocos_compactos.png",
   startedYear: 2018,
   coverage: "Províncias do Huambo e Bié",
   description: "Iniciados em 2018, os Blocos Compactos constituem uma iniciativa de grande impacto socioeconómico que visa acelerar a produção de pequenos produtores rurais através do modelo de fomento em ciclo fechado.",
