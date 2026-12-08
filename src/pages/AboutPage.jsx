@@ -10,7 +10,7 @@ export default function AboutPage() {
         title="Sobre a MITAGRO"
         subtitle="Empresa angolana fundada em 2014, dedicada à produção, compra, beneficiamento e distribuição de produtos agrícolas em grande escala."
         breadcrumb="Sobre nós"
-        bgImage="/images/A0042.jpg"
+        bgImage="/servicos/irrigacao-aspersao.jpg"
       />
       <AboutSection />
       <CtaSplit />

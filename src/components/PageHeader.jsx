@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function PageHeader({ title, subtitle, breadcrumb, bgImage = '/images/A0042.jpg' }) {
+export default function PageHeader({ title, subtitle, breadcrumb, bgImage = '/galeria/cebola-colheita.jpg' }) {
   return (
     <div className="relative bg-agro-950 text-white pt-32 pb-20 overflow-hidden">
       {/* Background Image with Cinematic Overlay */}

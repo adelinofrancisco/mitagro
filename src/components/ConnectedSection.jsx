@@ -13,25 +13,25 @@ const steps = [
     n: '01',
     title: 'Produção própria',
     text: 'A Fazenda Victória produz em escala e serve de campo de ensaio para sementes, corretivos e boas práticas.',
-    image: '/images/A0042.jpg',
+    image: '/servicos/preparacao-solo.jpg',
   },
   {
     n: '02',
     title: 'Fomento a pequenos agricultores',
     text: 'Através dos Blocos Compactos, damos acompanhamento técnico e compramos a produção.',
-    image: '/images/A0046.jpg',
+    image: '/images/A0040.jpg',
   },
   {
     n: '03',
     title: 'Beneficiamento no Huambo',
     text: 'Toda a colheita segue para a base logística do Huambo, onde é recebida, selecionada e preparada.',
-    image: '/images/A0050.jpg',
+    image: '/galeria/cebola-colheita.jpg',
   },
   {
     n: '04',
     title: 'Distribuição a partir de Luanda',
     text: 'O beneficiamento final e a entrega a grossistas e retalhistas são feitos a partir da base de Luanda.',
-    image: '/images/A0054.jpg',
+    image: '/galeria/cenoura-colheita.jpg',
   },
 ];
 

@@ -9,7 +9,7 @@ export default function ContactPage() {
         title="Contacte a Mitagro"
         subtitle="Estamos disponíveis para responder a pedidos de fornecimento, dúvidas sobre produtos e propostas de parceria agrícola."
         breadcrumb="Contactos"
-        bgImage="/images/A0054.jpg"
+        bgImage="/servicos/irrigacao-carretel.jpg"
       />
       <ContactSection />
     </div>

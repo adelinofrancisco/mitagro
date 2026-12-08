@@ -11,7 +11,7 @@ const projectTabs = [
 const blocosMetrics = [
   { value: '510', label: 'Agricultores cadastrados', detail: 'Modelo em ciclo fechado' },
   { value: '850 ha', label: 'Área bruta integrada', detail: '120 ha de fomento intensivo' },
-  { value: '450', label: 'Empregos diretos', detail: 'Mais de 1.300 empregos indiretos' },
+  { value: '450', label: 'Empregos diretos', detail: 'Mais de 1.700 empregos indiretos' },
   { value: '24.000 t', label: 'Meta de produção', detail: 'Volume anual previsto' },
 ];
 

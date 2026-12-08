@@ -9,6 +9,8 @@ export const companyInfo = {
   whatsapp: "244946633872",
   email: "geral@mitagro.ao",
   facebook: "https://www.facebook.com/share/1E9xmwWhQt/?mibextid=wwXIfr",
+  instagram: "https://www.instagram.com/mita_gro?jplx=ZTN2OWtqeGExam1l&utm_source=qr",
+  linkedin: "https://www.linkedin.com/company/mitagro/",
   addressLuanda: "Base Logística de Distribuição — Luanda, Angola",
   addressHuambo: "Base Logística de Beneficiamento Primário — Huambo, Angola",
   aboutText1: "A Mitagro é uma empresa de direito e capital angolano que nasce em 2014, com o objetivo de produzir, fomentar a produção agrícola e distribuir produtos nacionais em grande escala. Possui dois projetos que fornecem produtos à sua base logística de beneficiamento primário no Huambo, de onde são transportados à base logística em Luanda para beneficiamento final e distribuição aos clientes.",
@@ -83,18 +85,20 @@ export const blocosCompactos = {
       title: "Serviços de Mecanização",
       desc: "Preparação mecanizada dos solos e apoio operacional às parcelas para maior produtividade no campo.",
       icon: "UsersCheck"
-    },
+    }
+    ,
     {
       step: "03",
-      title: "Colheita Assistida",
-      desc: "Operações de colheita mecanizada e manual com triagem na origem, minimizando desperdício.",
-      icon: "Wheat"
-    },
-    {
-      step: "04",
       title: "Apoio Técnico Especializado",
       desc: "Acompanhamento agronómico no campo desde a preparação da terra até ao ponto ideal de maturação.",
       icon: "Truck"
+    }
+    ,
+    {
+      step: "04",
+      title: "Colheita Assistida",
+      desc: "Operações de colheita mecanizada e manual com triagem na origem, minimizando desperdício.",
+      icon: "Wheat"
     }
   ]
 };

@@ -14,7 +14,7 @@ export default function PartnersPage() {
         title="Os Nossos Parceiros e Clientes"
         subtitle="Construímos relações sólidas com os maiores retalhistas e grossistas em Angola."
         breadcrumb="Parceiros"
-        bgImage="/images/A0050.jpg"
+        bgImage="/servicos/colheita.jpg"
       />
 
       {/* Main Section */}

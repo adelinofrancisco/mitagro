@@ -6,19 +6,19 @@ const stories = [
     tag: 'Fazenda Victória',
     title: 'Produção em escala no coração do Huambo',
     text: 'Em Bailundo, entre os rios Tchitonga e Esfinge, produzimos para as redes de supermercados e formamos pequenos agricultores.',
-    image: '/images/A0042.jpg',
+    image: '/servicos/irrigacao-aspersao.jpg',
   },
   {
     tag: 'Blocos Compactos',
     title: 'Agricultores com compra garantida',
     text: 'Desde 2018, fornecemos insumos e acompanhamento técnico e escoamos a produção das famílias camponesas.',
-    image: '/images/A0046.jpg',
+    image: '/galeria/cebola-colheita.jpg',
   },
   {
     tag: 'Comunidades',
     title: 'Cerca de 4.050 famílias beneficiadas',
     text: 'O trabalho da Mitagro integra as populações rurais no mercado de trabalho e gera rendimento local.',
-    image: '/images/A0056.jpg',
+    image: '/images/A0050.jpg',
   },
 ];
 

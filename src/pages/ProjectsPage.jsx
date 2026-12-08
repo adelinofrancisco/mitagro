@@ -10,7 +10,7 @@ export default function ProjectsPage() {
         title="Projetos Estruturantes"
         subtitle="Conheça a Fazenda Victória em Bailundo e os Blocos Compactos com mais de 150 agricultores no Huambo e Bié."
         breadcrumb="Projetos"
-        bgImage="/images/A0046.jpg"
+        bgImage="/galeria/batata-doce-colheita.jpg"
       />
       <ProjectsSection />
       <CtaSplit />

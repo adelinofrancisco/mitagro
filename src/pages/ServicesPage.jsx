@@ -10,7 +10,7 @@ export default function ServicesPage() {
         title="Serviços Agrícolas Especializados"
         subtitle="Soluções completas de mecanização, análise e correção de solos, sementeira, colheita e sistemas de irrigação."
         breadcrumb="Serviços"
-        bgImage="/images/A0052.jpg"
+        bgImage="/servicos/preparacao-solo.jpg"
       />
       <ServicesSection />
       <CtaSplit />

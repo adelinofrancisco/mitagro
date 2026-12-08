@@ -28,7 +28,7 @@ export default function CtaSplit() {
             </div>
           </div>
           <div className="relative min-h-[280px] lg:min-h-full">
-            <img src="/images/A0054.jpg" alt="Campos da Mitagro" className="absolute inset-0 w-full h-full object-cover" />
+            <img src="/servicos/irrigacao-carretel.jpg" alt="Campos da Mitagro" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
       </div>

@@ -10,7 +10,7 @@ export default function ProductsPage() {
         title="Catálogo de Produtos Agrícolas"
         subtitle="Hortícolas e frutas colhidos no planalto de Angola com rigor de qualidade e fornecidos às principais redes comerciais."
         breadcrumb="Produtos"
-        bgImage="/images/A0040.jpg"
+        bgImage="/galeria/cenoura-colheita.jpg"
       />
       <ProductsSection />
       <CtaSplit />

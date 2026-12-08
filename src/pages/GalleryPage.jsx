@@ -10,7 +10,7 @@ export default function GalleryPage() {
         title="Galeria Fotográfica da Operação"
         subtitle="Registo visual dos trabalhos de campo, preparação mecanizada, colheita e fomento comunitário no planalto central de Angola."
         breadcrumb="Galeria"
-        bgImage="/images/A0038.jpg"
+        bgImage="/galeria/limao-colheita.jpg"
       />
       <GallerySection />
       <CtaSplit />

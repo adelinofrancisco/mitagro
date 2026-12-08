@@ -13,7 +13,7 @@ const slides = [
     title: 'Produção, fomento e distribuição agrícola em Angola',
     text: 'Produzimos e fomentamos culturas nacionais no planalto do Huambo e Bie, com beneficiamento logístico a Luanda para abastecer retalhistas e grossistas.',
     cta: { label: 'Conheça a Mitagro', target: 'sobre' },
-    image: '/images/A0038.jpg',
+    image: '/galeria/cebola-colheita.jpg',
   },
   {
     id: 'produtos',
@@ -22,7 +22,7 @@ const slides = [
     title: 'Hortícolas e frutas frescas do campo para o mercado',
     text: 'Repolho, cebola, batata rena, batata-doce, inhame, cenoura, limão, abacate e ananás selecionados com rigor para retalhistas e grossistas em todo o mercado nacional.',
     cta: { label: 'Ver produtos', target: 'produtos' },
-    image: '/images/A0042.jpg',
+    image: '/galeria/batata-doce-colheita.jpg',
   },
   {
     id: 'fazenda',
@@ -31,7 +31,7 @@ const slides = [
     title: 'Fazenda Victória: produção agrícola e ensaios',
     text: 'Cultivo mecanizado em larga escala, campos de experimentação de insumos e capacitação prática no planalto central angolano.',
     cta: { label: 'Conhecer os projetos', target: 'projetos' },
-    image: '/images/A0040.jpg',
+    image: '/servicos/preparacao-solo.jpg',
   },
   {
     id: 'blocos',
@@ -40,7 +40,7 @@ const slides = [
     title: 'Blocos Compactos de fomento agrícola',
     text: 'Apoio a produtores rurais no Huambo e Bié com fornecimento de insumos, serviços de mecanização, assistência técnica e compra da produção.',
     cta: { label: 'Conhecer os projetos', target: 'projetos' },
-    image: '/images/A0050.jpg',
+    image: '/images/A0040.jpg',
   },
 ];
 
