@@ -68,14 +68,14 @@ export default function Footer() {
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               Empresa angolana fundada em {companyInfo.founded}, dedicada à compra, fomento e distribuição de produtos agrícolas nacionais.
             </p>
-            <div className="pt-1 flex flex-wrap items-center gap-2.5">
+            <div className="pt-1 grid grid-cols-2 gap-2.5 max-w-sm">
               <a
                 href={`https://wa.me/${companyInfo.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#00af00] hover:bg-[#009600] text-white text-sm font-semibold px-4 py-2.5 rounded-full transition"
+                className="inline-flex items-center justify-center gap-2 bg-[#00af00] hover:bg-[#009600] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-transparent whitespace-nowrap transition"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>WhatsApp Oficial</span>
               </a>
               <a
@@ -83,9 +83,9 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook da Mitagro"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2.5 rounded-full border border-white/15 transition"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-white/15 whitespace-nowrap transition"
               >
-                <FacebookIcon className="w-4 h-4" />
+                <FacebookIcon className="w-4 h-4 shrink-0" />
                 <span>Facebook</span>
               </a>
               <a
@@ -93,9 +93,9 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram da Mitagro"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2.5 rounded-full border border-white/15 transition"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-white/15 whitespace-nowrap transition"
               >
-                <InstagramIcon className="w-4 h-4" />
+                <InstagramIcon className="w-4 h-4 shrink-0" />
                 <span>Instagram</span>
               </a>
               <a
@@ -103,9 +103,9 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn da Mitagro"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2.5 rounded-full border border-white/15 transition"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-white/15 whitespace-nowrap transition"
               >
-                <LinkedinIcon className="w-4 h-4" />
+                <LinkedinIcon className="w-4 h-4 shrink-0" />
                 <span>LinkedIn</span>
               </a>
             </div>
