@@ -3,7 +3,7 @@ import { services, companyInfo } from '../data/mitagroData';
 
 export default function ServicesSection() {
   const getServiceWhatsApp = (serviceName) => {
-    const text = `Olá equipa da Mitagro! Gostaria de obter informações e cotação para o serviço de: ${serviceName}.`;
+    const text = `Olá, equipa da Mitagro! Gostaria de obter informações e cotação para o serviço de: ${serviceName}.`;
     return `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(text)}`;
   };
 

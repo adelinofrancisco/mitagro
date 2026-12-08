@@ -30,10 +30,10 @@ export default function GallerySection() {
         {/* Section Header — Editorial Split */}
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 mb-12 border-b border-slate-200">
           <h2 className="lg:col-span-7 text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 font-heading tracking-[-0.025em] leading-[1.14]">
-            Nossa galeria de <span className="text-agro-700">operações no campo</span>
+            A nossa galeria de <span className="text-agro-700">operações no campo</span>
           </h2>
           <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-            Vivencie o dia a dia da colheita, da maquinaria em ação e do impacto comunitário nas terras férteis de Angola.
+            Acompanhe o dia a dia da colheita, da maquinaria em ação e do impacto comunitário nas terras férteis de Angola.
           </p>
         </div>
 

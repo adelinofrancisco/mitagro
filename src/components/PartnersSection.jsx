@@ -15,7 +15,7 @@ export default function PartnersSection() {
               Fornecemos para as principais redes de supermercados de Angola
             </h3>
             <p className="text-sm text-slate-500 max-w-sm">
-              Entrega direta a grocistas e retalhistas.
+              Entrega direta a grossistas e retalhistas.
             </p>
           </div>
 

@@ -16,7 +16,7 @@ const stories = [
   },
   {
     tag: 'Comunidades',
-    title: 'Mais de 1.800 familiares beneficiados',
+    title: 'Cerca de 4.050 famílias beneficiadas',
     text: 'O trabalho da Mitagro integra as populações rurais no mercado de trabalho e gera rendimento local.',
     image: '/images/A0056.jpg',
   },

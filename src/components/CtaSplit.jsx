@@ -12,14 +12,14 @@ export default function CtaSplit() {
             <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900">Parcerias à medida do seu negócio</h2>
             <p className="text-slate-600 text-lg">Fornecimento regular, qualidade calibrada e uma equipa pronta a apoiar a sua operação.</p>
             <ul className="space-y-3">
-              {['Fornecimento regular a retalhistas e grocistas', 'Produtos selecionados e calibrados', 'Suporte comercial e técnico completo'].map((t) => (
+              {['Fornecimento regular a retalhistas e grossistas', 'Produtos selecionados e calibrados', 'Suporte comercial e técnico completo'].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-slate-800 font-medium">
                   <CheckCircle2 className="w-5 h-5 text-agro-600 shrink-0" /> {t}
                 </li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-agro-700 hover:bg-agro-800 text-white font-semibold px-7 py-3.5 rounded-full transition">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#00af00] hover:bg-[#009600] text-white font-semibold px-7 py-3.5 rounded-full transition">
                 <MessageCircle className="w-4 h-4" /> Fale com a equipa
               </a>
               <a href={`tel:${companyInfo.phone1.replace(/[^+\d]/g, '')}`} className="inline-flex items-center gap-2 border border-agro-700 text-agro-800 hover:bg-agro-700 hover:text-white font-semibold px-7 py-3.5 rounded-full transition">

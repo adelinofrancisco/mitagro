@@ -30,7 +30,7 @@ const steps = [
   {
     n: '04',
     title: 'Distribuição a partir de Luanda',
-    text: 'O beneficiamento final e a entrega a grocistas e retalhistas são feitos a partir da base de Luanda.',
+    text: 'O beneficiamento final e a entrega a grossistas e retalhistas são feitos a partir da base de Luanda.',
     image: '/images/A0054.jpg',
   },
 ];
@@ -44,7 +44,7 @@ export default function ConnectedSection() {
         {/* Heading */}
         <div className="grid lg:grid-cols-2 gap-8 items-end mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading leading-tight">
-            A cadeia agrícola <span className="text-harvest-400">mais conectada</span> de Angola
+            A cadeia agrícola <span className="text-[#00af00]">mais conectada</span> de Angola
           </h2>
           <p className="text-slate-300 text-lg leading-relaxed">
             Da semente à prateleira, a Mitagro integra produção, pequenos produtores, logística e distribuição num único fluxo.
@@ -52,13 +52,26 @@ export default function ConnectedSection() {
         </div>
 
         {/* Key facts */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden mb-20">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mb-20">
           {facts.map((f) => (
-            <div key={f.title} className="bg-agro-950 p-7 space-y-3 hover:bg-agro-900/60 transition">
-              <f.icon className="w-7 h-7 text-agro-400" />
-              <div className="text-4xl font-black font-heading text-white">{f.value}</div>
-              <h3 className="font-bold text-white">{f.title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{f.text}</p>
+            <div
+              key={f.title}
+              className="group bg-white hover:bg-[#F8FAF8] rounded-2xl p-6 sm:p-7 border border-slate-200/90 hover:border-agro-700/45 hover:ring-1 hover:ring-agro-700/15 shadow-[0_12px_28px_-18px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_36px_-14px_rgba(0,0,0,0.6)] transition-[background-color,border-color,box-shadow] duration-200 ease-out flex flex-col"
+            >
+              <f.icon
+                className="w-6 h-6 text-slate-500 group-hover:text-agro-700 transition-colors duration-200"
+                strokeWidth={1.75}
+              />
+
+              <div className="mt-5 text-3xl sm:text-4xl font-bold font-heading text-slate-900 tracking-tight tabular-nums">
+                {f.value}
+              </div>
+              <h3 className="mt-1.5 font-bold text-slate-900 group-hover:text-agro-800 transition-colors duration-200 leading-snug">
+                {f.title}
+              </h3>
+              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                {f.text}
+              </p>
             </div>
           ))}
         </div>

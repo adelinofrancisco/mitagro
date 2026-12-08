@@ -50,7 +50,7 @@ export default function AboutSection() {
                   <span className="text-xs bg-agro-800 text-agro-200 px-2 py-0.5 rounded">Angola</span>
                 </div>
                 <p className="text-sm text-slate-200 leading-relaxed">
-                  Conta com uma equipa de <strong className="text-harvest-400 font-bold">62 colaboradores diretos</strong> e <strong className="text-harvest-400 font-bold">234 indiretos</strong>, beneficiando ativamente cerca de <strong className="text-white font-bold">1.800 membros familiares</strong> no meio rural.
+                  Conta com <strong className="text-agro-400 font-bold">3.900 postos de trabalho</strong> (<strong className="text-agro-400 font-bold">900 trabalhadores diretos</strong> e <strong className="text-agro-400 font-bold">3.000 eventuais</strong> gerados no campo), beneficiando cerca de <strong className="text-white font-bold">4.050 famílias</strong> no total.
                 </p>
               </div>
             </div>
@@ -58,7 +58,7 @@ export default function AboutSection() {
         </div>
 
         {/* Highlights Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-agro-900 via-agro-800 to-agro-950 text-white p-8 sm:p-10 shadow-xl border border-agro-700/50">
+        <div className="rounded-3xl bg-agro-950 text-white p-8 sm:p-10 shadow-xl border border-white/10">
           <div className="grid md:grid-cols-3 gap-8 text-center md:text-left">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-agro-700/80 flex items-center justify-center text-agro-300 shrink-0">
@@ -67,7 +67,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Qualidade Garantida</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Processos padronizados de classificação e calibração para as exigências dos grandes mercados.
+                  Processos padronizados de classificação e calibração para a exigência de grandes mercados.
                 </p>
               </div>
             </div>
@@ -79,7 +79,7 @@ export default function AboutSection() {
               <div>
                 <h4 className="font-bold text-lg text-white mb-1">Impacto Comunitário</h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Incentivo direto às famílias camponesas através de capacitação, transferência de conhecimento técnico e geração de renda local.
+                  Incentivo direto às famílias camponesas através de capacitação, transferência de conhecimento técnico e geração de rendimento local.
                 </p>
               </div>
             </div>

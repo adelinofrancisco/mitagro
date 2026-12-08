@@ -18,7 +18,7 @@ export default function ContactSection() {
   };
 
   const getDirectWhatsAppUrl = () => {
-    const text = `Olá Mitagro!\nMeu nome é: ${formData.nome || 'Cliente'}\nTelefone: ${formData.telefone || 'N/A'}\nEmail: ${formData.email || 'N/A'}\nInteresse: ${formData.tipo}\nMensagem: ${formData.mensagem || 'Gostaria de solicitar informações de fornecimento.'}`;
+    const text = `Olá, Mitagro!\nO meu nome é: ${formData.nome || 'Cliente'}\nTelefone: ${formData.telefone || 'N/A'}\nE-mail: ${formData.email || 'N/A'}\nInteresse: ${formData.tipo}\nMensagem: ${formData.mensagem || 'Gostaria de solicitar informações de fornecimento.'}`;
     return `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(text)}`;
   };
 
@@ -32,7 +32,7 @@ export default function ContactSection() {
             Fale com a equipa da <span className="text-agro-700">Mitagro</span>
           </h2>
           <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-            Estamos prontos para atender as necessidades de fornecimento da sua rede comercial, tirar dúvidas agronómicas ou estabelecer novas parcerias de fomento.
+            Estamos prontos para dar resposta às necessidades de fornecimento da sua rede comercial, esclarecer dúvidas agronómicas ou estabelecer novas parcerias de fomento.
           </p>
         </div>
 
@@ -93,18 +93,18 @@ export default function ContactSection() {
 
             {/* WhatsApp Quick Banner */}
             <a
-              href={`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent('Olá Mitagro! Gostaria de falar com o departamento comercial.')}`}
+              href={`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent('Olá, Mitagro! Gostaria de falar com o departamento comercial.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-agro-700 text-white shadow-lg hover:shadow-xl transition group"
+              className="flex items-center justify-between p-5 rounded-2xl bg-gradient-to-r from-[#00af00] to-agro-700 text-white shadow-lg hover:shadow-xl transition group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <MessageCircle className="w-5 h-5 fill-white text-emerald-600" />
+                  <MessageCircle className="w-5 h-5 fill-white text-agro-700" />
                 </div>
                 <div>
                   <div className="font-bold text-sm">Conversar no WhatsApp</div>
-                  <div className="text-xs text-emerald-100">Resposta ágil em horário comercial</div>
+                  <div className="text-xs text-agro-100">Resposta rápida em horário comercial</div>
                 </div>
               </div>
               <span className="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full group-hover:bg-white group-hover:text-agro-900 transition">
@@ -129,7 +129,7 @@ export default function ContactSection() {
                   <CheckCircle2 className="w-12 h-12 text-agro-600 mx-auto" />
                   <h4 className="text-lg font-bold text-agro-900">Mensagem Estruturada com Sucesso!</h4>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                    Obrigado pelo seu contacto. Pode também enviar estes mesmos dados diretamente para o nosso WhatsApp para atendimento instantâneo.
+                    Obrigado pelo seu contacto. Pode também enviar estes mesmos dados diretamente para o nosso WhatsApp para atendimento imediato.
                   </p>
                   <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
                     <a
@@ -161,7 +161,7 @@ export default function ContactSection() {
                         required
                         value={formData.nome}
                         onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
-                        placeholder="Ex: João da Silva"
+                        placeholder="Ex.: João da Silva"
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-agro-500 focus:ring-1 focus:ring-agro-500"
                       />
                     </div>
@@ -175,7 +175,7 @@ export default function ContactSection() {
                         required
                         value={formData.telefone}
                         onChange={(e) => setFormData({ ...formData, telefone: e.target.value })}
-                        placeholder="Ex: (+244) 9xx xxx xxx"
+                        placeholder="Ex.: (+244) 9xx xxx xxx"
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-agro-500 focus:ring-1 focus:ring-agro-500"
                       />
                     </div>
@@ -191,7 +191,7 @@ export default function ContactSection() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="Ex: contacto@empresa.ao"
+                        placeholder="Ex.: contacto@empresa.ao"
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-agro-500 focus:ring-1 focus:ring-agro-500"
                       />
                     </div>
@@ -215,7 +215,7 @@ export default function ContactSection() {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Mensagem / Detalhes da Solicitação
+                      Mensagem / Detalhes do Pedido
                     </label>
                     <textarea
                       rows={4}

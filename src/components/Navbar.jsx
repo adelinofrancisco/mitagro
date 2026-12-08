@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
-import { companyInfo } from '../data/mitagroData';
 
 const navLinks = [
   { path: '/', label: 'Início' },
@@ -35,7 +33,6 @@ export default function Navbar() {
   const listRef = useRef(null);
   const itemRefs = useRef([]);
   const progressRef = useRef(null);
-  const ctaRef = useRef(null);
   const prevActiveRef = useRef(null);
 
   const activeIndex = navLinks.findIndex((l) =>
@@ -135,21 +132,6 @@ export default function Navbar() {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
-  /* ---------- Magnetic CTA ---------- */
-  const onCtaMove = (e) => {
-    const el = ctaRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = e.clientX - r.left - r.width / 2;
-    const y = e.clientY - r.top - r.height / 2;
-    el.style.transform = `translate(${x * 0.16}px, ${y * 0.3}px)`;
-  };
-  const onCtaLeave = () => {
-    if (ctaRef.current) ctaRef.current.style.transform = '';
-  };
-
-  const wa = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent('Olá! Gostaria de falar com a equipa da Mitagro.')}`;
 
   const hoverOnActive = hover.index === activeIndex;
 
@@ -263,37 +245,6 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* ---------------- CTA (magnetic + shine) ---------------- */}
-        <div className="hidden lg:flex items-center nav-enter shrink-0" style={{ animationDelay: '480ms' }}>
-          <a
-            ref={ctaRef}
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseMove={onCtaMove}
-            onMouseLeave={onCtaLeave}
-            className={`group relative overflow-hidden inline-flex items-center gap-2 pl-2 pr-5 py-2 rounded-full text-[14px] font-semibold tracking-[-0.01em] transition-[transform,background-color,color,box-shadow] duration-300 ease-out active:scale-95 ${
-              solid
-                ? 'bg-agro-700 hover:bg-agro-800 text-white shadow-[0_8px_22px_-8px_rgba(21,128,61,0.6)] hover:shadow-[0_12px_28px_-8px_rgba(21,128,61,0.7)]'
-                : 'bg-white text-agro-900 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)]'
-            }`}
-          >
-            {/* Shine sweep */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-[20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent translate-x-[-120%] group-hover:translate-x-[420%] transition-transform duration-[900ms] ease-out"
-            />
-            <span
-              className={`relative grid place-items-center w-7 h-7 rounded-full transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110 ${
-                solid ? 'bg-white/15' : 'bg-agro-50'
-              }`}
-            >
-              <MessageCircle className="w-4 h-4" />
-            </span>
-            <span className="relative">Fale connosco</span>
-          </a>
-        </div>
-
         {/* ---------------- Mobile hamburger (morphs into X) ---------------- */}
         <button
           onClick={() => setOpen(!open)}
@@ -320,7 +271,7 @@ export default function Navbar() {
       >
         <div
           ref={progressRef}
-          className="h-full origin-left bg-gradient-to-r from-agro-500 via-agro-600 to-harvest-400"
+          className="h-full origin-left bg-[#00af00]"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
@@ -363,17 +314,6 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <div className="p-4 border-t border-slate-100">
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 bg-agro-700 hover:bg-agro-800 text-white font-semibold py-3 rounded-full shadow-[0_8px_22px_-8px_rgba(21,128,61,0.6)] transition active:scale-[0.98]"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Fale connosco</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>

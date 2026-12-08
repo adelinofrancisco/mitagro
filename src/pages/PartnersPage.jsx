@@ -6,13 +6,13 @@ import { MessageCircle } from 'lucide-react';
 export default function PartnersPage() {
   const supermarketClients = partners.filter(p => !['PDAC', 'Carrinho Comércio', 'Acelera Agro'].includes(p.name));
 
-  const wa = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent('Olá equipa da Mitagro! Gostaria de falar sobre parceria comercial de fornecimento.')}`;
+  const wa = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent('Olá, equipa da Mitagro! Gostaria de falar sobre parceria comercial de fornecimento.')}`;
 
   return (
     <div>
       <PageHeader
-        title="Nossos Parceiros e Clientes"
-        subtitle="Construímos relações sólidas com os maiores retalhistas e grocistas em Angola."
+        title="Os Nossos Parceiros e Clientes"
+        subtitle="Construímos relações sólidas com os maiores retalhistas e grossistas em Angola."
         breadcrumb="Parceiros"
         bgImage="/images/A0050.jpg"
       />
@@ -83,7 +83,7 @@ export default function PartnersPage() {
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-harvest-500 hover:bg-harvest-400 text-agro-950 font-bold px-8 py-4 rounded-full transition shadow-lg shrink-0"
+              className="inline-flex items-center gap-2 bg-[#00af00] hover:bg-[#009600] text-white font-semibold px-8 py-4 rounded-full transition shadow-lg shrink-0"
             >
               <MessageCircle className="w-5 h-5" />
               <span>Iniciar Conversação</span>

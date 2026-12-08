@@ -4,10 +4,10 @@
 
 @layer base {
   html {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'KoHo', system-ui, sans-serif;
   }
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    font-family: 'KoHo', system-ui, sans-serif;
   }
 }
 

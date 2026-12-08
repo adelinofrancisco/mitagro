@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Pause, Play, ChevronLeft, ChevronRight } from 'lucide-react';
+import { companyInfo } from '../data/mitagroData';
 
 const SLIDE_MS = 6500;
 const TRANSITION_DURATION = 950;
@@ -10,7 +11,7 @@ const slides = [
     tab: 'Mitagro',
     eyebrow: 'Produção e distribuição agrícola',
     title: 'Produção, fomento e distribuição agrícola em Angola',
-    text: 'Produzimos e fomentamos culturas nacionais no planalto do Huambo, com beneficiamento logístico no Huambo e em Luanda para abastecer retalhistas e grocistas.',
+    text: 'Produzimos e fomentamos culturas nacionais no planalto do Huambo e Bie, com beneficiamento logístico a Luanda para abastecer retalhistas e grossistas.',
     cta: { label: 'Conheça a Mitagro', target: 'sobre' },
     image: '/images/A0038.jpg',
   },
@@ -19,7 +20,7 @@ const slides = [
     tab: 'Produtos',
     eyebrow: 'Hortícolas e frutas',
     title: 'Hortícolas e frutas frescas do campo para o mercado',
-    text: 'Repolho, cebola, batata rena, batata-doce, inhame, cenoura, limão, abacate e ananás selecionados com rigor para retalhistas e grocistas em todo o mercado nacional.',
+    text: 'Repolho, cebola, batata rena, batata-doce, inhame, cenoura, limão, abacate e ananás selecionados com rigor para retalhistas e grossistas em todo o mercado nacional.',
     cta: { label: 'Ver produtos', target: 'produtos' },
     image: '/images/A0042.jpg',
   },
@@ -182,17 +183,17 @@ export default function Hero({ onNavigate }) {
               >
                 <button
                   onClick={() => onNavigate(currentSlide.cta.target)}
-                  className="inline-flex items-center gap-2 bg-agro-600 hover:bg-agro-500 text-white font-semibold px-7 py-3.5 rounded-full shadow-xl shadow-agro-600/40 transition hover:scale-105 active:scale-95"
+                  className="inline-flex items-center gap-2 bg-[#00af00] hover:bg-[#009600] text-white font-semibold px-7 py-3.5 rounded-full shadow-xl shadow-[#00af00]/35 transition hover:scale-105 active:scale-95"
                 >
                   {currentSlide.cta.label}
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <button
-                  onClick={() => onNavigate('contactos')}
+                <a
+                  href={`mailto:${companyInfo.email}?subject=${encodeURIComponent('Contacto Comercial — Mitagro')}`}
                   className="inline-flex items-center gap-2 border border-white/70 hover:bg-white hover:text-agro-900 text-white font-semibold px-7 py-3.5 rounded-full backdrop-blur-sm transition hover:scale-105 active:scale-95 shadow-lg"
                 >
                   Contacte-nos
-                </button>
+                </a>
               </div>
 
             </div>
@@ -236,7 +237,7 @@ export default function Hero({ onNavigate }) {
                     {isActive && (
                       <span
                         key={`progress-${currentIndex}-${paused}`}
-                        className="block h-full bg-harvest-400 animate-progress"
+                        className="block h-full bg-[#00af00] animate-progress"
                         style={{
                           animationDuration: `${SLIDE_MS}ms`,
                           animationPlayState: paused || isTransitioning ? 'paused' : 'running'

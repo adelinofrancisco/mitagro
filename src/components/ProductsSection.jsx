@@ -54,7 +54,7 @@ export default function ProductsSection() {
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Buscar produto..."
+                placeholder="Procurar produto..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-full border border-slate-200 focus:outline-none focus:border-agro-500 focus:ring-1 focus:ring-agro-500"

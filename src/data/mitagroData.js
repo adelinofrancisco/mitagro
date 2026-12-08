@@ -8,14 +8,15 @@ export const companyInfo = {
   phone2: "(+244) 933 093 284",
   whatsapp: "244946633872",
   email: "geral@mitagro.ao",
+  facebook: "https://www.facebook.com/share/1E9xmwWhQt/?mibextid=wwXIfr",
   addressLuanda: "Base Logística de Distribuição — Luanda, Angola",
   addressHuambo: "Base Logística de Beneficiamento Primário — Huambo, Angola",
   aboutText1: "A Mitagro é uma empresa de direito e capital angolano que nasce em 2014, com o objetivo de produzir, fomentar a produção agrícola e distribuir produtos nacionais em grande escala. Possui dois projetos que fornecem produtos à sua base logística de beneficiamento primário no Huambo, de onde são transportados à base logística em Luanda para beneficiamento final e distribuição aos clientes.",
-  aboutText2: "Os dois projetos têm impactado diretamente a vida das comunidades rurais, integrando as populações no mercado de trabalho na nossa Fazenda Victória e fomentando a produção sustentável através da entrega de insumos agrícolas.",
+  aboutText2: "Os dois projetos têm impactado diretamente na vida das comunidades rurais, integrando as populações no mercado de trabalho  e fomentando a produção sustentável através da entrega de insumos agrícolas.",
   stats: [
-    { label: "Colaboradores Diretos", value: "62", suffix: "+" },
-    { label: "Colaboradores Indiretos", value: "234", suffix: "+" },
-    { label: "Membros Familiares Beneficiados", value: "1.800", suffix: "+" },
+    { label: "Trabalhadores Diretos", value: "900", suffix: "" },
+    { label: "Trabalhadores Eventuais", value: "3.000", suffix: "" },
+    { label: "Famílias Beneficiadas", value: "4.050", suffix: "" },
     { label: "Agricultores Cadastrados (Blocos Compactos)", value: "510", suffix: "" },
     { label: "Área de Fomento Agrícola", value: "765", suffix: " ha" },
     { label: "Anos de Experiência e Inovação", value: "10", suffix: " anos" },
@@ -31,20 +32,20 @@ export const fazendaVictoria = {
   coordinates: "-12.380766, 16.063124",
   borders: "Rios Tchitonga e Esfinge",
   logisticsAdvantage: "A 28 km da estação ferroviária do Cachiungo ligada ao Corredor do Lobito",
-  description: "A Fazenda Victória está localizada estrategicamente no planalto central angolano. Todos os produtos cultivados atendem rigorosos padrões de qualidade e abastecem grandes redes de supermercados em todo o território nacional. Funciona também como centro de experimentos agronómicos e plataforma de suporte técnico na zona dos Blocos Compactos.",
+  description: "A Fazenda Victória está localizada estrategicamente no planalto central angolano. Todos os produtos cultivados cumprem rigorosos padrões de qualidade e abastecem grandes redes de supermercados em todo o território nacional. Funciona também como centro de ensaios agronómicos e plataforma de suporte técnico na zona dos Blocos Compactos.",
   pillars: [
     {
-      title: "Produção Agrícola Industrial",
-      desc: "Cultivo mecanizado em larga escala com técnicas avançadas de plantio e rotação de culturas.",
+      title: "Produção Agrícola em Escala",
+      desc: "Cultivo mecanizado em larga escala com técnicas avançadas de plantação e rotação de culturas.",
       icon: "Tractor"
     },
     {
       title: "Formação de Pequenos Agricultores",
-      desc: "Capacitação técnica contínua em manejo sustentável, gestão de solo e produtividade.",
+      desc: "Capacitação técnica contínua em maneio sustentável, gestão do solo e produtividade.",
       icon: "GraduationCap"
     },
     {
-      title: "Experimentos de Insumos",
+      title: "Ensaios de Insumos",
       desc: "Campos de ensaios agronómicos para validação de sementes certificadas e corretivos.",
       icon: "FlaskConical"
     },
@@ -74,7 +75,7 @@ export const blocosCompactos = {
     {
       step: "01",
       title: "Fornecimento de Insumos",
-      desc: "Entrega de sementes selecionadas de alto rendimento, adubos e defensivos agrícolas aos produtores locais.",
+      desc: "Entrega de sementes selecionadas de alto rendimento, adubos e produtos fitofarmacêuticos aos produtores locais.",
       icon: "PackageCheck"
     },
     {
@@ -92,7 +93,7 @@ export const blocosCompactos = {
     {
       step: "04",
       title: "Apoio Técnico Especializado",
-      desc: "Acompanhamento agronómico no campo desde o preparo da terra até ao ponto ideal de maturação.",
+      desc: "Acompanhamento agronómico no campo desde a preparação da terra até ao ponto ideal de maturação.",
       icon: "Truck"
     }
   ]
@@ -104,7 +105,7 @@ export const products = [
     name: "Repolho Verde",
     category: "Hortícolas",
     image: "/Produtos/repolho-verde.png",
-    description: "Repolho fresco, compacto e de folhas consistentes, produzido com irrigação monitorada no planalto.",
+    description: "Repolho fresco, compacto e de folhas consistentes, produzido com irrigação monitorizada no planalto.",
     specs: "Caixas calibradas de 15 a 20 kg | Calibre uniforme"
   },
   {
@@ -152,7 +153,7 @@ export const products = [
     name: "Limão Fresco",
     category: "Frutas",
     image: "/Produtos/limao.png",
-    description: "Frutos cítricos com alto teor de sumo e aroma marcante, cultivados sob rigoroso controle fitossanitário.",
+    description: "Frutos cítricos com alto teor de sumo e aroma marcante, cultivados sob rigoroso controlo fitossanitário.",
     specs: "Caixas de 10 kg"
   },
   {
@@ -160,7 +161,7 @@ export const products = [
     name: "Abacate",
     category: "Frutas",
     image: "/Produtos/abacate.png",
-    description: "Polpa cremosa de textura aveludada, rico em gorduras saudáveis e colhido no ponto exato de maturação.",
+    description: "De polpa cremosa e textura aveludada, rico em gorduras saudáveis e colhido no ponto exato de maturação.",
     specs: "Caixas alvéolo protetoras"
   },
   {
@@ -178,25 +179,25 @@ export const services = [
     id: "analise-solo",
     title: "Análise de Solos",
     image: "/servicos/analise-solo.jpg",
-    description: "Avaliação detalhada das propriedades físicas e químicas do solo com laudo laboratorial, determinando exatamente as correções necessárias para maximizar o rendimento por hectare."
+    description: "Avaliação detalhada das propriedades físicas e químicas do solo com relatório laboratorial, determinando exatamente as correções necessárias para maximizar o rendimento por hectare."
   },
   {
     id: "preparacao-solo",
     title: "Preparação de Solos",
     image: "/servicos/preparacao-solo.jpg",
-    description: "Aração profunda, subsolagem e gradagem mecanizada com tratores de alta potência e operadores treinados, garantindo uma cama de semeadura perfeita."
+    description: "Lavoura profunda, subsolagem e gradagem mecanizada com tratores de alta potência e operadores qualificados, garantindo um leito de sementeira perfeito."
   },
   {
     id: "sementeira",
     title: "Sementeira Mecanizada de Grãos",
     image: "/servicos/sementeira.jpg",
-    description: "Distribuição milimétrica de sementes e adubação de base sincronizada, proporcionando estande uniforme e germinação vigorosa de cereais e leguminosas."
+    description: "Distribuição milimétrica de sementes e adubação de base sincronizada, proporcionando povoamento uniforme e germinação vigorosa de cereais e leguminosas."
   },
   {
     id: "colheita",
     title: "Colheita Mecanizada",
     image: "/servicos/colheita.jpg",
-    description: "Frotas de colheitadeiras modernas operando com velocidade calibrada, reduzindo perdas no campo e acelerando o acondicionamento dos grãos."
+    description: "Frotas de máquinas de colheita modernas a operar com velocidade calibrada, reduzindo perdas no campo e acelerando o acondicionamento dos grãos."
   },
   {
     id: "correcao-solo",
@@ -206,15 +207,15 @@ export const services = [
   },
   {
     id: "defensivos",
-    title: "Aplicação Controlada de Defensivos",
+    title: "Aplicação Controlada de Fitofármacos",
     image: "/servicos/defensivos.jpg",
-    description: "Pulverização de precisão com bicos antideriva e respeito às normas de segurança ambiental, garantindo culturas protegidas e alimentos saudáveis."
+    description: "Pulverização de precisão com bicos antideriva e cumprimento das normas de segurança ambiental, garantindo culturas protegidas e alimentos saudáveis."
   },
   {
     id: "irrigacao-gota",
     title: "Sistemas de Irrigação Gota-a-Gota",
     image: "/servicos/irrigacao-gota.jpg",
-    description: "Projeto e instalação de linhas de irrigação localizada de alta eficiência, economizando até 60% de água e nutrientes direto na zona radicular."
+    description: "Projeto e instalação de linhas de irrigação localizada de alta eficiência, poupando até 60% de água e aplicando nutrientes diretamente na zona radicular."
   },
   {
     id: "irrigacao-aspersao",
@@ -231,9 +232,9 @@ export const services = [
 ];
 
 export const partners = [
-  { name: "Shoprite", logo: "/parceiros/shoprite.png", type: "Grande Varejo" },
+  { name: "Shoprite", logo: "/parceiros/shoprite.png", type: "Grande Retalho" },
   { name: "Kibabo", logo: "/parceiros/kibabo.png", type: "Supermercados" },
-  { name: "FresMart", logo: "/parceiros/fresMart.png", type: "Hortifrúti e Alimentos" },
+  { name: "FresMart", logo: "/parceiros/fresMart.png", type: "Hortícolas e Frutas" },
   { name: "Alimenta Angola", logo: "/parceiros/AlimentaAngola.png", type: "Rede de Distribuição" },
   { name: "Maxi", logo: "/parceiros/maxi.png", type: "Supermercados" },
   { name: "AngoMart", logo: "/parceiros/AngoMart.png", type: "Hipermercados" },
