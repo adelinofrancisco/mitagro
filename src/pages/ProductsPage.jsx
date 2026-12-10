@@ -7,7 +7,7 @@ export default function ProductsPage() {
   return (
     <div>
       <PageHeader
-        title="Catálogo de Produtos Agrícolas"
+        title="Catálogo de Produtos"
         subtitle="Hortícolas e frutas colhidos no planalto de Angola com rigor de qualidade e fornecidos às principais redes comerciais."
         breadcrumb="Produtos"
         bgImage="/galeria/cenoura-colheita.jpg"
