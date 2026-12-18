@@ -15,6 +15,7 @@ const copy = {
     locationsTitle: 'Presença Logística',
     locHuambo: 'Base de Beneficiamento Primário',
     locLuanda: 'Base de Distribuição Final',
+    fazendaLabel: 'Fazenda Victória',
     locFazenda: 'EN 250, Bailundo, Huambo',
     waQuickMsg: 'Olá, Mitagro! Gostaria de falar com o departamento comercial.',
     waTitle: 'Conversar no WhatsApp',
@@ -57,6 +58,7 @@ const copy = {
     locationsTitle: 'Logistics Presence',
     locHuambo: 'Primary Processing Base',
     locLuanda: 'Final Distribution Base',
+    fazendaLabel: 'Victoria Farm',
     locFazenda: 'EN 250, Bailundo, Huambo',
     waQuickMsg: 'Hello, Mitagro! I would like to speak with the commercial department.',
     waTitle: 'Chat on WhatsApp',
@@ -78,7 +80,7 @@ const copy = {
     subjects: [
       { value: 'Product Purchase', label: 'Product Purchase (Supermarket / Retail)' },
       { value: 'Mechanised Services', label: 'Agricultural / Mechanisation Services' },
-      { value: 'Blocos Compactos Partnership', label: 'Blocos Compactos Partnership' },
+      { value: 'Compact Blocks Partnership', label: 'Compact Blocks Partnership' },
       { value: 'Other', label: 'Other Subject' },
     ],
     messageLabel: 'Message / Order Details',
@@ -177,7 +179,7 @@ export default function ContactSection() {
                 <div className="text-xs text-slate-600 space-y-1">
                   <div><strong>Huambo:</strong> {c.locHuambo}</div>
                   <div><strong>Luanda:</strong> {c.locLuanda}</div>
-                  <div><strong>Fazenda Victória:</strong> {c.locFazenda}</div>
+                  <div><strong>{c.fazendaLabel}:</strong> {c.locFazenda}</div>
                 </div>
               </div>
             </div>

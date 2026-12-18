@@ -11,7 +11,7 @@ export const companyInfoEn = {
   aboutText1:
     "Mitagro is an Angolan-owned company established in 2014 with the aim of producing, promoting agricultural production and distributing national products on a large scale. It runs two projects that supply its primary processing logistics base in Huambo, from where products are transported to the logistics base in Luanda for final processing and distribution to customers.",
   aboutText2:
-    "The two projects have had a direct impact on the lives of rural communities, bringing local people into the labour market at our Victória Farm and promoting sustainable production through the supply of agricultural inputs.",
+    "The two projects have had a direct impact on the lives of rural communities, bringing local people into the labour market at our Victoria Farm and promoting sustainable production through the supply of agricultural inputs.",
 };
 
 export const fazendaVictoriaEn = {
@@ -20,7 +20,7 @@ export const fazendaVictoriaEn = {
   borders: "Tchitonga and Esfinge Rivers",
   logisticsAdvantage: "28 km from the Cachiungo railway station, linked to the Lobito Corridor",
   description:
-    "Fazenda Victória is strategically located on Angola's central plateau. All the crops grown there meet strict quality standards and supply large supermarket chains across the country. It also serves as an agronomic trial centre and a technical support platform for the Blocos Compactos area.",
+    "Victoria Farm is strategically located on Angola's central plateau. All the crops grown there meet strict quality standards and supply large supermarket chains across the country. It also serves as an agronomic trial centre and a technical support platform for the Compact Blocks area.",
   pillars: [
     {
       title: "Large-Scale Agricultural Production",
@@ -45,7 +45,7 @@ export const blocosCompactosEn = {
   subtitle: "Agricultural Development and Inclusion of Farming Communities",
   coverage: "Huambo and Bié Provinces",
   description:
-    "Launched in 2018, Blocos Compactos is a high-impact socio-economic initiative that aims to accelerate the output of rural smallholders through a closed-cycle development model.",
+    "Launched in 2018, Compact Blocks is a high-impact socio-economic initiative that aims to accelerate the output of rural smallholders through a closed-cycle development model.",
   highlights: [
     { label: "Registered Producers", value: "510 farmers" },
     { label: "Gross Integrated Area", value: "765 hectares" },

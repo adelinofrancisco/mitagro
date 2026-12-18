@@ -4,13 +4,12 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-const projectTabs = [
-  { id: 'fazenda', index: '01', label: 'Fazenda Victória' },
-  { id: 'blocos', index: '02', label: 'Blocos Compactos' },
-];
-
 const copy = {
   pt: {
+    projectTabs: [
+      { id: 'fazenda', index: '01', label: 'Fazenda Victória' },
+      { id: 'blocos', index: '02', label: 'Blocos Compactos' },
+    ],
     headingStart: 'Projetos que impulsionam o ',
     headingHighlight: 'agronegócio em Angola',
     subtitle: 'Conheça os projetos estratégicos da Mitagro que combinam produção própria com o fomento contínuo das famílias camponesas.',
@@ -33,18 +32,22 @@ const copy = {
     ],
   },
   en: {
+    projectTabs: [
+      { id: 'fazenda', index: '01', label: 'Victoria Farm' },
+      { id: 'blocos', index: '02', label: 'Compact Blocks' },
+    ],
     headingStart: 'Projects driving ',
     headingHighlight: 'agribusiness in Angola',
     subtitle: 'Discover Mitagro’s strategic projects combining own production with ongoing support for farming families.',
     tabListAria: 'Select project',
-    fazendaImageAlt: 'Agricultural operations at Fazenda Victória',
+    fazendaImageAlt: 'Agricultural operations at Victoria Farm',
     specLocation: 'Location',
     specHydro: 'Hydrography',
     specCorridor: 'Logistics Corridor',
     pillarsTitle: 'Operational pillars on the farm',
     pillarsSubtitle: 'Large-scale mechanised production combined with agronomic research and technical training.',
     coverageLabel: 'Coverage:',
-    blocosImageAlt: 'Blocos Compactos technical team and farmers in the field',
+    blocosImageAlt: 'Compact Blocks technical team and farmers in the field',
     workflowTitle: 'How the closed cycle works',
     workflowSubtitle: 'Four integrated stages from input delivery to distribution in Luanda.',
     blocosMetrics: [
@@ -83,7 +86,7 @@ export default function ProjectsSection() {
   useLayoutEffect(() => {
     const m = measureTab(activeTab);
     if (m) setBar({ ...m, ready: true });
-  }, [activeTab, measureTab]);
+  }, [activeTab, lang, measureTab]);
 
   useEffect(() => {
     const sync = () => {
@@ -133,7 +136,7 @@ export default function ProjectsSection() {
             aria-label={c.tabListAria}
             className="relative flex items-center gap-8 sm:gap-12 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {projectTabs.map((tab) => {
+            {c.projectTabs.map((tab) => {
               const isSelected = activeTab === tab.id;
               return (
                 <button
@@ -186,7 +189,7 @@ export default function ProjectsSection() {
               <div className="lg:col-span-6 space-y-6">
                 <img
                   src="/FAZENDA.png"
-                  alt="Fazenda Victória"
+                  alt={c.projectTabs[0].label}
                   className="h-11 w-auto object-contain"
                 />
                 <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900 font-heading tracking-[-0.02em] leading-[1.18]">
@@ -298,7 +301,7 @@ export default function ProjectsSection() {
               <div className="lg:col-span-6 space-y-6">
                 <img
                   src="/blocos_compactos.png"
-                  alt="Blocos Compactos"
+                  alt={c.projectTabs[1].label}
                   className="h-11 w-auto object-contain"
                 />
                 <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900 font-heading tracking-[-0.02em] leading-[1.18]">

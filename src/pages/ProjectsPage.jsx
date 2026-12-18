@@ -12,7 +12,7 @@ const copy = {
   },
   en: {
     title: 'Flagship Projects',
-    subtitle: 'Discover Fazenda Victória in Bailundo and Blocos Compactos with over 150 farmers in Huambo and Bié.',
+    subtitle: 'Discover Victória Farm in Bailundo and Blocos Compactos with over 150 farmers in Huambo and Bié.',
     breadcrumb: 'Projects',
   },
 };
