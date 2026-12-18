@@ -1,7 +1,22 @@
 import React from 'react';
-import { partners } from '../data/mitagroData';
+import useLocalizedData from '../i18n/useLocalizedData';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const copy = {
+  pt: {
+    heading: 'Fornecemos para as principais redes de supermercados de Angola',
+    subtitle: 'Entrega direta a grossistas e retalhistas.',
+  },
+  en: {
+    heading: 'We supply Angola’s leading supermarket chains',
+    subtitle: 'Direct delivery to wholesalers and retailers.',
+  },
+};
 
 export default function PartnersSection() {
+  const { lang } = useLanguage();
+  const { partners } = useLocalizedData();
+  const c = copy[lang];
   const supermarketClients = partners.filter(p => !['PDAC', 'Carrinho Comércio', 'Acelera Agro'].includes(p.name));
 
   return (
@@ -12,10 +27,10 @@ export default function PartnersSection() {
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-slate-200/80">
             <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-heading tracking-[-0.02em] max-w-xl">
-              Fornecemos para as principais redes de supermercados de Angola
+              {c.heading}
             </h3>
             <p className="text-sm text-slate-500 max-w-sm">
-              Entrega direta a grossistas e retalhistas.
+              {c.subtitle}
             </p>
           </div>
 

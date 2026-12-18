@@ -1,8 +1,33 @@
 import React, { useState } from 'react';
-import { Maximize2, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
-import { galleryImages } from '../data/mitagroData';
+import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import useLocalizedData from '../i18n/useLocalizedData';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const copy = {
+  pt: {
+    headingStart: 'A nossa galeria de ',
+    headingHighlight: 'operações no campo',
+    subtitle: 'Acompanhe o dia a dia da colheita, da maquinaria em ação e do impacto comunitário nas terras férteis de Angola.',
+    closeAria: 'Fechar',
+    prevAria: 'Anterior',
+    nextAria: 'Próxima',
+    counter: (i, total) => `${i} de ${total}`,
+  },
+  en: {
+    headingStart: 'Our gallery of ',
+    headingHighlight: 'field operations',
+    subtitle: 'Follow daily harvests, machinery in action and community impact across the fertile lands of Angola.',
+    closeAria: 'Close',
+    prevAria: 'Previous',
+    nextAria: 'Next',
+    counter: (i, total) => `${i} of ${total}`,
+  },
+};
 
 export default function GallerySection() {
+  const { lang } = useLanguage();
+  const { galleryImages } = useLocalizedData();
+  const c = copy[lang];
   const [selectedIdx, setSelectedIdx] = useState(null);
 
   const openLightbox = (index) => {
@@ -30,10 +55,10 @@ export default function GallerySection() {
         {/* Section Header — Editorial Split */}
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 mb-12 border-b border-slate-200">
           <h2 className="lg:col-span-7 text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 font-heading tracking-[-0.025em] leading-[1.14]">
-            A nossa galeria de <span className="text-agro-700">operações no campo</span>
+            {c.headingStart}<span className="text-agro-700">{c.headingHighlight}</span>
           </h2>
           <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-            Acompanhe o dia a dia da colheita, da maquinaria em ação e do impacto comunitário nas terras férteis de Angola.
+            {c.subtitle}
           </p>
         </div>
 
@@ -70,7 +95,7 @@ export default function GallerySection() {
             <button
               onClick={closeLightbox}
               className="absolute top-5 right-5 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition"
-              aria-label="Fechar"
+              aria-label={c.closeAria}
             >
               <X className="w-6 h-6" />
             </button>
@@ -78,7 +103,7 @@ export default function GallerySection() {
             <button
               onClick={prevImage}
               className="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition"
-              aria-label="Anterior"
+              aria-label={c.prevAria}
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
@@ -96,7 +121,7 @@ export default function GallerySection() {
                 <h4 className="text-lg font-bold font-heading">{galleryImages[selectedIdx].title}</h4>
                 <p className="text-xs text-slate-300 mt-1">{galleryImages[selectedIdx].desc}</p>
                 <div className="text-[11px] text-slate-400 mt-2">
-                  {selectedIdx + 1} de {galleryImages.length}
+                  {c.counter(selectedIdx + 1, galleryImages.length)}
                 </div>
               </div>
             </div>
@@ -104,7 +129,7 @@ export default function GallerySection() {
             <button
               onClick={nextImage}
               className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition"
-              aria-label="Próxima"
+              aria-label={c.nextAria}
             >
               <ChevronRight className="w-6 h-6" />
             </button>

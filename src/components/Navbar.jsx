@@ -1,14 +1,21 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import LanguageSwitch from './LanguageSwitch';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const navLinks = [
-  { path: '/', label: 'Início' },
-  { path: '/sobre', label: 'Sobre nós' },
-  { path: '/projetos', label: 'Projetos' },
-  { path: '/produtos', label: 'Produtos' },
-  { path: '/parceiros', label: 'Parceiros' },
-  { path: '/galeria', label: 'Galeria' },
+  { path: '/', label: { pt: 'Início', en: 'Home' } },
+  { path: '/sobre', label: { pt: 'Sobre nós', en: 'About us' } },
+  { path: '/projetos', label: { pt: 'Projetos', en: 'Projects' } },
+  { path: '/produtos', label: { pt: 'Produtos', en: 'Products' } },
+  { path: '/parceiros', label: { pt: 'Parceiros', en: 'Partners' } },
+  { path: '/galeria', label: { pt: 'Galeria', en: 'Gallery' } },
 ];
+
+const menuLabels = {
+  pt: { home: 'Mitagro - Início', close: 'Fechar menu', open: 'Abrir menu' },
+  en: { home: 'Mitagro - Home', close: 'Close menu', open: 'Open menu' },
+};
 
 // Spring-like easing used by every indicator
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -26,6 +33,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  const ml = menuLabels[lang];
 
   const isHome = pathname === '/';
   const solid = !isHome || scrolled || open;
@@ -153,7 +162,7 @@ export default function Navbar() {
           to="/"
           className="flex items-center gap-2 nav-enter group shrink-0"
           style={{ animationDelay: '0ms' }}
-          aria-label="Mitagro - Início"
+          aria-label={ml.home}
         >
           <img
             src="/logo/mitagro.png"
@@ -239,27 +248,32 @@ export default function Navbar() {
                   }`
                 }
               >
-                {item.label}
+                {item.label[lang]}
               </NavLink>
             </li>
           ))}
         </ul>
 
-        {/* ---------------- Mobile hamburger (morphs into X) ---------------- */}
-        <button
-          onClick={() => setOpen(!open)}
-          className={`lg:hidden relative w-10 h-10 rounded-full grid place-items-center transition-colors duration-300 ${
-            solid ? 'text-slate-800 hover:bg-slate-100' : 'text-white hover:bg-white/10'
-          }`}
-          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={open}
-        >
-          <span className="relative block w-5 h-3.5">
-            <span className={`absolute left-0 h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-            <span className={`absolute left-0 top-1.5 h-[2px] rounded-full bg-current transition-all duration-300 ${open ? 'w-0 opacity-0' : 'w-3.5 opacity-100'}`} />
-            <span className={`absolute left-0 h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
-          </span>
-        </button>
+        {/* ---------------- Right side: language switch + mobile hamburger ---------------- */}
+        <div className="flex items-center gap-2 shrink-0 nav-enter" style={{ animationDelay: '420ms' }}>
+          <LanguageSwitch solid={solid} />
+
+          {/* Mobile hamburger (morphs into X) */}
+          <button
+            onClick={() => setOpen(!open)}
+            className={`lg:hidden relative w-10 h-10 rounded-full grid place-items-center transition-colors duration-300 ${
+              solid ? 'text-slate-800 hover:bg-slate-100' : 'text-white hover:bg-white/10'
+            }`}
+            aria-label={open ? ml.close : ml.open}
+            aria-expanded={open}
+          >
+            <span className="relative block w-5 h-3.5">
+              <span className={`absolute left-0 h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 top-1.5 h-[2px] rounded-full bg-current transition-all duration-300 ${open ? 'w-0 opacity-0' : 'w-3.5 opacity-100'}`} />
+              <span className={`absolute left-0 h-[2px] w-5 rounded-full bg-current transition-all duration-300 ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+            </span>
+          </button>
+        </div>
       </nav>
 
       {/* Scroll progress micro-indicator */}
@@ -306,7 +320,7 @@ export default function Navbar() {
                   >
                     {({ isActive }) => (
                       <>
-                        <span>{item.label}</span>
+                        <span>{item.label[lang]}</span>
                         {isActive && <span className="nav-dot w-[5px] h-[5px] rounded-full bg-agro-600" />}
                       </>
                     )}

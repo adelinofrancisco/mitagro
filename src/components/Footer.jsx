@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ChevronDown, MessageCircle } from 'lucide-react';
-import { companyInfo } from '../data/mitagroData';
+import useLocalizedData from '../i18n/useLocalizedData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 function FacebookIcon({ className }) {
   return (
@@ -29,33 +30,82 @@ function LinkedinIcon({ className }) {
   );
 }
 
-const columns = [
-  {
-    title: 'A empresa',
-    items: [
-      { label: 'Sobre nós', to: '/sobre' },
-      { label: 'Projetos', to: '/projetos' },
-      { label: 'Parceiros', to: '/parceiros' },
-      { label: 'Galeria', to: '/galeria' },
+const copy = {
+  pt: {
+    companyDesc: (founded) => `Empresa angolana fundada em ${founded}, dedicada à compra, fomento e distribuição de produtos agrícolas nacionais.`,
+    whatsappLabel: 'WhatsApp Oficial',
+    fbAria: 'Facebook da Mitagro',
+    igAria: 'Instagram da Mitagro',
+    liAria: 'LinkedIn da Mitagro',
+    rights: (year) => `© ${year} MITAGRO, Lda. Todos os direitos reservados.`,
+    angolanSince: (founded) => `Empresa de direito e capital 100% angolano · Desde ${founded}`,
+    columns: (info) => [
+      {
+        title: 'A empresa',
+        items: [
+          { label: 'Sobre nós', to: '/sobre' },
+          { label: 'Projetos', to: '/projetos' },
+          { label: 'Parceiros', to: '/parceiros' },
+          { label: 'Galeria', to: '/galeria' },
+        ],
+      },
+      {
+        title: 'Produtos',
+        items: [
+          { label: 'Hortícolas e frutas', to: '/produtos' },
+        ],
+      },
+      {
+        title: 'Contactos',
+        items: [
+          { label: info.phone1, href: `tel:${info.phone1.replace(/[^+\d]/g, '')}`, icon: Phone },
+          { label: info.email, href: `mailto:${info.email}`, icon: Mail },
+          { label: 'Bases no Huambo e em Luanda, Angola', icon: MapPin },
+        ],
+      },
     ],
   },
-  {
-    title: 'Produtos',
-    items: [
-      { label: 'Hortícolas e frutas', to: '/produtos' },
+  en: {
+    companyDesc: (founded) => `Angolan company founded in ${founded}, dedicated to the purchase, development and distribution of national agricultural products.`,
+    whatsappLabel: 'Official WhatsApp',
+    fbAria: 'Mitagro on Facebook',
+    igAria: 'Mitagro on Instagram',
+    liAria: 'Mitagro on LinkedIn',
+    rights: (year) => `© ${year} MITAGRO, Lda. All rights reserved.`,
+    angolanSince: (founded) => `100% Angolan-owned company · Since ${founded}`,
+    columns: (info) => [
+      {
+        title: 'Company',
+        items: [
+          { label: 'About us', to: '/sobre' },
+          { label: 'Projects', to: '/projetos' },
+          { label: 'Partners', to: '/parceiros' },
+          { label: 'Gallery', to: '/galeria' },
+        ],
+      },
+      {
+        title: 'Products',
+        items: [
+          { label: 'Vegetables & fruit', to: '/produtos' },
+        ],
+      },
+      {
+        title: 'Contact',
+        items: [
+          { label: info.phone1, href: `tel:${info.phone1.replace(/[^+\d]/g, '')}`, icon: Phone },
+          { label: info.email, href: `mailto:${info.email}`, icon: Mail },
+          { label: 'Bases in Huambo and Luanda, Angola', icon: MapPin },
+        ],
+      },
     ],
   },
-  {
-    title: 'Contactos',
-    items: [
-      { label: companyInfo.phone1, href: `tel:${companyInfo.phone1.replace(/[^+\d]/g, '')}`, icon: Phone },
-      { label: companyInfo.email, href: `mailto:${companyInfo.email}`, icon: Mail },
-      { label: 'Bases no Huambo e em Luanda, Angola', icon: MapPin },
-    ],
-  },
-];
+};
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const { companyInfo } = useLocalizedData();
+  const c = copy[lang];
+  const columns = c.columns(companyInfo);
   const [open, setOpen] = useState(null);
 
   return (
@@ -66,7 +116,7 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <p className="text-sm font-semibold text-white max-w-xs leading-relaxed">{companyInfo.slogan}.</p>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Empresa angolana fundada em {companyInfo.founded}, dedicada à compra, fomento e distribuição de produtos agrícolas nacionais.
+              {c.companyDesc(companyInfo.founded)}
             </p>
             <div className="pt-1 grid grid-cols-2 gap-2.5 max-w-sm">
               <a
@@ -76,13 +126,13 @@ export default function Footer() {
                 className="inline-flex items-center justify-center gap-2 bg-[#00af00] hover:bg-[#009600] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-transparent whitespace-nowrap transition"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>WhatsApp Oficial</span>
+                <span>{c.whatsappLabel}</span>
               </a>
               <a
                 href={companyInfo.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Facebook da Mitagro"
+                aria-label={c.fbAria}
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-white/15 whitespace-nowrap transition"
               >
                 <FacebookIcon className="w-4 h-4 shrink-0" />
@@ -92,7 +142,7 @@ export default function Footer() {
                 href={companyInfo.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram da Mitagro"
+                aria-label={c.igAria}
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-white/15 whitespace-nowrap transition"
               >
                 <InstagramIcon className="w-4 h-4 shrink-0" />
@@ -102,7 +152,7 @@ export default function Footer() {
                 href={companyInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn da Mitagro"
+                aria-label={c.liAria}
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-white/15 whitespace-nowrap transition"
               >
                 <LinkedinIcon className="w-4 h-4 shrink-0" />
@@ -166,8 +216,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <span>© {new Date().getFullYear()} MITAGRO, Lda. Todos os direitos reservados.</span>
-          <span>Empresa de direito e capital 100% angolano · Desde {companyInfo.founded}</span>
+          <span>{c.rights(new Date().getFullYear())}</span>
+          <span>{c.angolanSince(companyInfo.founded)}</span>
         </div>
       </div>
     </footer>

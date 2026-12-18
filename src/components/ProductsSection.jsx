@@ -1,15 +1,46 @@
 import React, { useState } from 'react';
 import { Search } from 'lucide-react';
-import { products } from '../data/mitagroData';
+import useLocalizedData from '../i18n/useLocalizedData';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const copy = {
+  pt: {
+    headingStart: 'Catálogo de ',
+    headingHighlight: 'produtos agrícolas',
+    headingEnd: ' Mitagro',
+    subtitle: 'Cultivados com rigor técnico no planalto angolano e colhidos no ponto ótimo de frescura para abastecer retalhistas.',
+    searchPlaceholder: 'Procurar produto...',
+    empty: (term) => `Nenhum produto encontrado para "${term}".`,
+    categories: [
+      { id: 'all', label: 'Todos' },
+      { id: 'Hortícolas', label: 'Hortícolas' },
+      { id: 'Frutas', label: 'Frutas' },
+    ],
+  },
+  en: {
+    headingStart: 'Mitagro ',
+    headingHighlight: 'agricultural products',
+    headingEnd: ' catalogue',
+    subtitle: 'Grown with technical precision on the Angolan plateau and harvested at peak freshness to supply retailers.',
+    searchPlaceholder: 'Search product...',
+    empty: (term) => `No products found for "${term}".`,
+    categories: [
+      { id: 'all', label: 'All' },
+      { id: 'Hortícolas', label: 'Vegetables' },
+      { id: 'Frutas', label: 'Fruit' },
+    ],
+  },
+};
 
 export default function ProductsSection() {
-  const [selectedCategory, setSelectedCategory] = useState('Todos');
+  const { lang } = useLanguage();
+  const { products } = useLocalizedData();
+  const c = copy[lang];
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const categories = ['Todos', 'Hortícolas', 'Frutas'];
-
   const filteredProducts = products.filter(product => {
-    const matchesCategory = selectedCategory === 'Todos' || product.category === selectedCategory;
+    const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                           product.description.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
@@ -23,10 +54,10 @@ export default function ProductsSection() {
         <div className="space-y-8 mb-12">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-8 border-b border-slate-200">
             <h2 className="lg:col-span-7 text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 font-heading tracking-[-0.025em] leading-[1.14]">
-              Catálogo de <span className="text-agro-700">produtos agrícolas</span> Mitagro
+              {c.headingStart}<span className="text-agro-700">{c.headingHighlight}</span>{c.headingEnd}
             </h2>
             <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-              Cultivados com rigor técnico no planalto angolano e colhidos no ponto ótimo de frescura para abastecer retalhistas.
+              {c.subtitle}
             </p>
           </div>
 
@@ -34,17 +65,17 @@ export default function ProductsSection() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             {/* Category Pills */}
             <div className="flex flex-wrap items-center gap-2">
-              {categories.map((cat) => (
+              {c.categories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-                    selectedCategory === cat
+                    selectedCategory === cat.id
                       ? 'bg-[#E8F2EC] text-agro-800 border border-agro-600/20 shadow-xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 border border-transparent'
                   }`}
                 >
-                  {cat}
+                  {cat.label}
                 </button>
               ))}
             </div>
@@ -54,7 +85,7 @@ export default function ProductsSection() {
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Procurar produto..."
+                placeholder={c.searchPlaceholder}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-full border border-slate-200 focus:outline-none focus:border-agro-500 focus:ring-1 focus:ring-agro-500"
@@ -81,7 +112,7 @@ export default function ProductsSection() {
                   }}
                 />
                 <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-agro-800 text-[11px] font-bold px-3 py-1 rounded-full border border-slate-200/60 shadow-xs">
-                  {product.category}
+                  {product.categoryLabel}
                 </span>
               </div>
 
@@ -100,7 +131,7 @@ export default function ProductsSection() {
 
         {filteredProducts.length === 0 && (
           <div className="text-center py-12 text-slate-500 text-sm">
-            Nenhum produto encontrado para "{searchTerm}".
+            {c.empty(searchTerm)}
           </div>
         )}
 

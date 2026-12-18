@@ -1,9 +1,31 @@
 import React from 'react';
-import { services, companyInfo } from '../data/mitagroData';
+import useLocalizedData from '../i18n/useLocalizedData';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const copy = {
+  pt: {
+    headingStart: 'Serviços mecanizados & ',
+    headingHighlight: 'agronómicos',
+    subtitle: 'Na Mitagro, Lda., oferecemos soluções agrícolas completas, garantindo produtividade e sustentabilidade com equipamentos modernos e uma equipa especializada.',
+    consultCta: 'Consultar serviço',
+    waTemplate: (name) => `Olá, equipa da Mitagro! Gostaria de obter informações e cotação para o serviço de: ${name}.`,
+  },
+  en: {
+    headingStart: 'Mechanised & ',
+    headingHighlight: 'agronomic services',
+    subtitle: 'At Mitagro, Lda., we offer complete agricultural solutions, ensuring productivity and sustainability with modern equipment and a specialised team.',
+    consultCta: 'Enquire about service',
+    waTemplate: (name) => `Hello, Mitagro team! I would like information and a quote for the following service: ${name}.`,
+  },
+};
 
 export default function ServicesSection() {
+  const { lang } = useLanguage();
+  const { services, companyInfo } = useLocalizedData();
+  const c = copy[lang];
+
   const getServiceWhatsApp = (serviceName) => {
-    const text = `Olá, equipa da Mitagro! Gostaria de obter informações e cotação para o serviço de: ${serviceName}.`;
+    const text = c.waTemplate(serviceName);
     return `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(text)}`;
   };
 
@@ -14,11 +36,11 @@ export default function ServicesSection() {
         {/* Section Header — Editorial Split */}
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10 mb-12 border-b border-slate-200">
           <h2 className="lg:col-span-7 text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 font-heading tracking-[-0.025em] leading-[1.14]">
-            Serviços mecanizados &{' '}
-            <span className="text-agro-700">agronómicos</span>
+            {c.headingStart}
+            <span className="text-agro-700">{c.headingHighlight}</span>
           </h2>
           <p className="lg:col-span-5 text-slate-600 text-[15px] sm:text-base leading-relaxed lg:border-l lg:border-slate-200 lg:pl-8">
-            Na Mitagro, Lda., oferecemos soluções agrícolas completas, garantindo produtividade e sustentabilidade com equipamentos modernos e uma equipa especializada.
+            {c.subtitle}
           </p>
         </div>
 
@@ -67,7 +89,7 @@ export default function ServicesSection() {
                     rel="noopener noreferrer"
                     className="inline-block text-xs font-bold text-agro-700 hover:text-agro-900 underline decoration-agro-600/30 hover:decoration-agro-700 underline-offset-4 transition-colors"
                   >
-                    Consultar serviço
+                    {c.consultCta}
                   </a>
                 </div>
               </div>

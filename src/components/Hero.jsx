@@ -1,50 +1,115 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Pause, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { companyInfo } from '../data/mitagroData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const SLIDE_MS = 6500;
 const TRANSITION_DURATION = 950;
 
-const slides = [
-  {
-    id: 'mitagro',
-    tab: 'Mitagro',
-    eyebrow: 'Produção e distribuição agrícola',
-    title: 'Produção, fomento e escoamento da produção',
-    text: 'Produzimos e fomentamos culturas nacionais no planalto do Huambo e Bie, com beneficiamento logístico a Luanda para abastecer retalhistas e grossistas.',
-    cta: { label: 'Conheça a Mitagro', target: 'sobre' },
-    image: '/galeria/cebola-colheita.jpg',
+const slideImages = {
+  mitagro: '/galeria/cebola-colheita.jpg',
+  produtos: '/galeria/batata-doce-colheita.jpg',
+  fazenda: '/servicos/preparacao-solo.jpg',
+  blocos: '/images/A0040.jpg',
+};
+
+const copy = {
+  pt: {
+    contact: 'Contacte-nos',
+    mailSubject: 'Contacto Comercial — Mitagro',
+    prev: 'Slide anterior',
+    next: 'Próximo slide',
+    slideLabel: (n, tab) => `Slide ${n}: ${tab}`,
+    resume: 'Retomar',
+    pause: 'Pausar',
+    resumeAria: 'Retomar carrossel',
+    pauseAria: 'Pausar carrossel',
+    slides: [
+      {
+        id: 'mitagro',
+        tab: 'Mitagro',
+        eyebrow: 'Produção e distribuição agrícola',
+        title: 'Produção, fomento e escoamento da produção',
+        text: 'Produzimos e fomentamos culturas nacionais no planalto do Huambo e Bie, com beneficiamento logístico a Luanda para abastecer retalhistas e grossistas.',
+        cta: { label: 'Conheça a Mitagro', target: 'sobre' },
+      },
+      {
+        id: 'produtos',
+        tab: 'Produtos',
+        eyebrow: 'Hortícolas e frutas',
+        title: 'Hortícolas e frutas frescas do campo para o mercado',
+        text: 'Repolho, cebola, batata rena, batata-doce, inhame, cenoura, limão, abacate e ananás selecionados com rigor para retalhistas e grossistas em todo o mercado nacional.',
+        cta: { label: 'Ver produtos', target: 'produtos' },
+      },
+      {
+        id: 'fazenda',
+        tab: 'Fazenda Victória',
+        eyebrow: 'Bailundo · Província do Huambo',
+        title: 'Fazenda Victória: produção agrícola e parque tecnológico',
+        text: 'Cultivo mecanizado em larga escala, campos de experimentação de insumos e capacitação prática no planalto central angolano.',
+        cta: { label: 'Conhecer os projetos', target: 'projetos' },
+      },
+      {
+        id: 'blocos',
+        tab: 'Blocos Compactos',
+        eyebrow: 'Províncias do Huambo e Bié',
+        title: 'Blocos Compactos: Fomento à Produção Agrícola',
+        text: 'Apoio a produtores rurais no Huambo e Bié com fornecimento de insumos, serviços de mecanização, assistência técnica e compra da produção.',
+        cta: { label: 'Conhecer os projetos', target: 'projetos' },
+      },
+    ],
   },
-  {
-    id: 'produtos',
-    tab: 'Produtos',
-    eyebrow: 'Hortícolas e frutas',
-    title: 'Hortícolas e frutas frescas do campo para o mercado',
-    text: 'Repolho, cebola, batata rena, batata-doce, inhame, cenoura, limão, abacate e ananás selecionados com rigor para retalhistas e grossistas em todo o mercado nacional.',
-    cta: { label: 'Ver produtos', target: 'produtos' },
-    image: '/galeria/batata-doce-colheita.jpg',
+  en: {
+    contact: 'Contact us',
+    mailSubject: 'Commercial Enquiry — Mitagro',
+    prev: 'Previous slide',
+    next: 'Next slide',
+    slideLabel: (n, tab) => `Slide ${n}: ${tab}`,
+    resume: 'Resume',
+    pause: 'Pause',
+    resumeAria: 'Resume carousel',
+    pauseAria: 'Pause carousel',
+    slides: [
+      {
+        id: 'mitagro',
+        tab: 'Mitagro',
+        eyebrow: 'Agricultural production and distribution',
+        title: 'Production, development and market supply',
+        text: 'We grow and support national crops on the Huambo and Bié plateau, with logistics and processing through to Luanda to supply retailers and wholesalers.',
+        cta: { label: 'Discover Mitagro', target: 'sobre' },
+      },
+      {
+        id: 'produtos',
+        tab: 'Products',
+        eyebrow: 'Vegetables and fruit',
+        title: 'Fresh vegetables and fruit from the field to the market',
+        text: 'Cabbage, onion, rena potato, sweet potato, yam, carrot, lemon, avocado and pineapple, carefully selected for retailers and wholesalers across the national market.',
+        cta: { label: 'View products', target: 'produtos' },
+      },
+      {
+        id: 'fazenda',
+        tab: 'Victoria Farm',
+        eyebrow: 'Bailundo · Huambo Province',
+        title: 'Victoria Farm: agricultural production and technology park',
+        text: 'Large-scale mechanised farming, input trial fields and hands-on training on Angola’s central plateau.',
+        cta: { label: 'Explore our projects', target: 'projetos' },
+      },
+      {
+        id: 'blocos',
+        tab: 'Compact Blocks',
+        eyebrow: 'Huambo and Bié Provinces',
+        title: 'Compact Blocks: Agricultural Production Development',
+        text: 'Support for rural producers in Huambo and Bié through input supply, mechanisation services, technical assistance and purchase of the harvest.',
+        cta: { label: 'Explore our projects', target: 'projetos' },
+      },
+    ],
   },
-  {
-    id: 'fazenda',
-    tab: 'Fazenda Victória',
-    eyebrow: 'Bailundo · Província do Huambo',
-    title: 'Fazenda Victória: produção agrícola e parque tecnológico',
-    text: 'Cultivo mecanizado em larga escala, campos de experimentação de insumos e capacitação prática no planalto central angolano.',
-    cta: { label: 'Conhecer os projetos', target: 'projetos' },
-    image: '/servicos/preparacao-solo.jpg',
-  },
-  {
-    id: 'blocos',
-    tab: 'Blocos Compactos',
-    eyebrow: 'Províncias do Huambo e Bié',
-    title: 'Blocos Compactos Fomento à Produção Agrícola',
-    text: 'Apoio a produtores rurais no Huambo e Bié com fornecimento de insumos, serviços de mecanização, assistência técnica e compra da produção.',
-    cta: { label: 'Conhecer os projetos', target: 'projetos' },
-    image: '/images/A0040.jpg',
-  },
-];
+};
 
 export default function Hero({ onNavigate }) {
+  const { lang } = useLanguage();
+  const c = copy[lang];
+  const slides = c.slides.map((s) => ({ ...s, image: slideImages[s.id] }));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -189,10 +254,10 @@ export default function Hero({ onNavigate }) {
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
-                  href={`mailto:${companyInfo.email}?subject=${encodeURIComponent('Contacto Comercial — Mitagro')}`}
+                  href={`mailto:${companyInfo.email}?subject=${encodeURIComponent(c.mailSubject)}`}
                   className="inline-flex items-center gap-2 border border-white/70 hover:bg-white hover:text-agro-900 text-white font-semibold px-7 py-3.5 rounded-full backdrop-blur-sm transition hover:scale-105 active:scale-95 shadow-lg"
                 >
-                  Contacte-nos
+                  {c.contact}
                 </a>
               </div>
 
@@ -203,14 +268,14 @@ export default function Hero({ onNavigate }) {
         {/* Carousel Arrow Controls */}
         <button
           onClick={prevSlide}
-          aria-label="Slide anterior"
+          aria-label={c.prev}
           className="hidden md:flex absolute z-30 left-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/35 hover:bg-white/30 backdrop-blur-md items-center justify-center transition border border-white/20 hover:scale-110 active:scale-95 text-white"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
         <button
           onClick={nextSlide}
-          aria-label="Próximo slide"
+          aria-label={c.next}
           className="hidden md:flex absolute z-30 right-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/35 hover:bg-white/30 backdrop-blur-md items-center justify-center transition border border-white/20 hover:scale-110 active:scale-95 text-white"
         >
           <ChevronRight className="w-6 h-6" />
@@ -229,7 +294,7 @@ export default function Hero({ onNavigate }) {
                 <button
                   key={s.id}
                   onClick={() => goTo(i)}
-                  aria-label={`Slide ${i + 1}: ${s.tab}`}
+                  aria-label={c.slideLabel(i + 1, s.tab)}
                   className="group py-2 relative cursor-pointer focus:outline-none"
                 >
                   {/* Subtle 2px progress track */}
@@ -256,9 +321,9 @@ export default function Hero({ onNavigate }) {
           {/* Compact pause/play button (w-8 h-8, subtle and discreet) */}
           <button
             onClick={() => setPaused(!paused)}
-            aria-label={paused ? 'Retomar carrossel' : 'Pausar carrossel'}
+            aria-label={paused ? c.resumeAria : c.pauseAria}
             className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md border border-white/30 hover:border-white/60 flex items-center justify-center text-white transition hover:scale-110 active:scale-95 shadow-md shrink-0"
-            title={paused ? 'Retomar' : 'Pausar'}
+            title={paused ? c.resume : c.pause}
           >
             {paused ? (
               <Play className="w-3 h-3 fill-white text-white ml-0.5" />

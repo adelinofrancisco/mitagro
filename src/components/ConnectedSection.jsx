@@ -1,41 +1,94 @@
 import React, { useState } from 'react';
 import { ChevronDown, Users, Sprout, MapPinned, Building2 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const facts = [
-  { icon: Users, value: '3.900', title: 'Postos de trabalho', text: '900 trabalhadores diretos e 3.000 eventuais gerados no campo, beneficiando cerca de 4.050 famílias no total.' },
-  { icon: Sprout, value: '150', title: 'Agricultores nos Blocos Compactos', text: 'Pequenos produtores cadastrados em 765 hectares, com compra da produção garantida.' },
-  { icon: MapPinned, value: '28 km', title: 'Do Corredor do Lobito', text: 'Fazenda Victória, em Bailundo, a poucos quilómetros da estação do Cachiungo.' },
-  { icon: Building2, value: '2', title: 'Bases logísticas', text: 'Huambo para beneficiamento primário e Luanda para beneficiamento final e distribuição.' },
-];
-
-const steps = [
-  {
-    n: '01',
-    title: 'Produção própria',
-    text: 'A Fazenda Victória produz em escala e serve de campo de ensaio para sementes, corretivos e boas práticas.',
-    image: '/servicos/preparacao-solo.jpg',
+const copy = {
+  pt: {
+    headingStart: 'A cadeia agrícola ',
+    headingHighlight: 'mais conectada',
+    headingEnd: ' de Angola',
+    subtitle: 'Da semente à prateleira, a Mitagro integra produção, pequenos produtores, logística e distribuição num único fluxo.',
+    cycleTitle: 'Como funciona o nosso ciclo',
+    cycleSubtitle: 'Quatro etapas que garantem qualidade e escoamento.',
+    facts: [
+      { icon: Users, value: '3.900', title: 'Postos de trabalho', text: '900 trabalhadores diretos e 3.000 eventuais gerados no campo, beneficiando cerca de 4.050 famílias no total.' },
+      { icon: Sprout, value: '150', title: 'Agricultores nos Blocos Compactos', text: 'Pequenos produtores cadastrados em 765 hectares, com compra da produção garantida.' },
+      { icon: MapPinned, value: '28 km', title: 'Do Corredor do Lobito', text: 'Fazenda Victória, em Bailundo, a poucos quilómetros da estação do Cachiungo.' },
+      { icon: Building2, value: '2', title: 'Bases logísticas', text: 'Huambo para beneficiamento primário e Luanda para beneficiamento final e distribuição.' },
+    ],
+    steps: [
+      {
+        n: '01',
+        title: 'Produção própria',
+        text: 'A Fazenda Victória produz em escala e serve de campo de ensaio para sementes, corretivos e boas práticas.',
+        image: '/servicos/preparacao-solo.jpg',
+      },
+      {
+        n: '02',
+        title: 'Fomento a pequenos agricultores',
+        text: 'Através dos Blocos Compactos, damos acompanhamento técnico e compramos a produção.',
+        image: '/images/A0040.jpg',
+      },
+      {
+        n: '03',
+        title: 'Beneficiamento no Huambo',
+        text: 'Toda a colheita segue para a base logística do Huambo, onde é recebida, selecionada e preparada.',
+        image: '/galeria/cebola-colheita.jpg',
+      },
+      {
+        n: '04',
+        title: 'Distribuição a partir de Luanda',
+        text: 'O beneficiamento final e a entrega a grossistas e retalhistas são feitos a partir da base de Luanda.',
+        image: '/galeria/cenoura-colheita.jpg',
+      },
+    ],
   },
-  {
-    n: '02',
-    title: 'Fomento a pequenos agricultores',
-    text: 'Através dos Blocos Compactos, damos acompanhamento técnico e compramos a produção.',
-    image: '/images/A0040.jpg',
+  en: {
+    headingStart: 'Angola’s ',
+    headingHighlight: 'most connected',
+    headingEnd: ' agricultural chain',
+    subtitle: 'From seed to shelf, Mitagro integrates own production, smallholder farmers, logistics and distribution in a single flow.',
+    cycleTitle: 'How our cycle works',
+    cycleSubtitle: 'Four stages that guarantee quality and market supply.',
+    facts: [
+      { icon: Users, value: '3,900', title: 'Jobs created', text: '900 direct workers and 3,000 seasonal workers in the field, benefiting around 4,050 families in total.' },
+      { icon: Sprout, value: '150', title: 'Farmers in Compact Blocks', text: 'Registered smallholder producers across 765 hectares, with guaranteed purchase of their harvest.' },
+      { icon: MapPinned, value: '28 km', title: 'From the Lobito Corridor', text: 'Victoria Farm, in Bailundo, just a few kilometres from Cachiungo railway station.' },
+      { icon: Building2, value: '2', title: 'Logistics bases', text: 'Huambo for primary processing and Luanda for final processing and distribution.' },
+    ],
+    steps: [
+      {
+        n: '01',
+        title: 'Own production',
+        text: 'Victoria Farm produces at scale and serves as a trial field for seeds, soil correctives and best practices.',
+        image: '/servicos/preparacao-solo.jpg',
+      },
+      {
+        n: '02',
+        title: 'Support for smallholders',
+        text: 'Through Compact Blocks, we provide technical follow-up and purchase the farmers’ harvest.',
+        image: '/images/A0040.jpg',
+      },
+      {
+        n: '03',
+        title: 'Processing in Huambo',
+        text: 'All harvested produce goes to the Huambo logistics base, where it is received, sorted and prepared.',
+        image: '/galeria/cebola-colheita.jpg',
+      },
+      {
+        n: '04',
+        title: 'Distribution from Luanda',
+        text: 'Final processing and delivery to wholesalers and retailers are carried out from our Luanda base.',
+        image: '/galeria/cenoura-colheita.jpg',
+      },
+    ],
   },
-  {
-    n: '03',
-    title: 'Beneficiamento no Huambo',
-    text: 'Toda a colheita segue para a base logística do Huambo, onde é recebida, selecionada e preparada.',
-    image: '/galeria/cebola-colheita.jpg',
-  },
-  {
-    n: '04',
-    title: 'Distribuição a partir de Luanda',
-    text: 'O beneficiamento final e a entrega a grossistas e retalhistas são feitos a partir da base de Luanda.',
-    image: '/galeria/cenoura-colheita.jpg',
-  },
-];
+};
 
 export default function ConnectedSection() {
+  const { lang } = useLanguage();
+  const c = copy[lang];
+  const { facts, steps } = c;
   const [open, setOpen] = useState(0);
 
   return (
@@ -44,10 +97,10 @@ export default function ConnectedSection() {
         {/* Heading */}
         <div className="grid lg:grid-cols-2 gap-8 items-end mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading leading-tight">
-            A cadeia agrícola <span className="text-[#00af00]">mais conectada</span> de Angola
+            {c.headingStart}<span className="text-[#00af00]">{c.headingHighlight}</span>{c.headingEnd}
           </h2>
           <p className="text-slate-300 text-lg leading-relaxed">
-            Da semente à prateleira, a Mitagro integra produção, pequenos produtores, logística e distribuição num único fluxo.
+            {c.subtitle}
           </p>
         </div>
 
@@ -79,8 +132,8 @@ export default function ConnectedSection() {
         {/* Accordion + image */}
         <div className="grid lg:grid-cols-2 gap-12 lg:items-center">
           <div>
-            <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-2">Como funciona o nosso ciclo</h3>
-            <p className="text-slate-400 mb-8">Quatro etapas que garantem qualidade e escoamento.</p>
+            <h3 className="text-2xl sm:text-3xl font-bold font-heading mb-2">{c.cycleTitle}</h3>
+            <p className="text-slate-400 mb-8">{c.cycleSubtitle}</p>
 
             <ul className="border-t border-white/15">
               {steps.map((s, i) => (

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useLayoutEffect, useEffect, useCallback } from 'react';
-import { fazendaVictoria, blocosCompactos } from '../data/mitagroData';
+import useLocalizedData from '../i18n/useLocalizedData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
@@ -8,14 +9,58 @@ const projectTabs = [
   { id: 'blocos', index: '02', label: 'Blocos Compactos' },
 ];
 
-const blocosMetrics = [
-  { value: '510', label: 'Agricultores cadastrados', detail: 'Modelo em ciclo fechado' },
-  { value: '850 ha', label: 'Área bruta integrada', detail: '120 ha de fomento intensivo' },
-  { value: '450', label: 'Empregos diretos', detail: 'Mais de 1.700 empregos indiretos' },
-  { value: '24.000 t', label: 'Meta de produção', detail: 'Volume anual previsto' },
-];
+const copy = {
+  pt: {
+    headingStart: 'Projetos que impulsionam o ',
+    headingHighlight: 'agronegócio em Angola',
+    subtitle: 'Conheça os projetos estratégicos da Mitagro que combinam produção própria com o fomento contínuo das famílias camponesas.',
+    tabListAria: 'Selecionar projeto',
+    fazendaImageAlt: 'Operação agrícola na Fazenda Victória',
+    specLocation: 'Localização',
+    specHydro: 'Hidrografia',
+    specCorridor: 'Corredor Logístico',
+    pillarsTitle: 'Pilares de atuação na fazenda',
+    pillarsSubtitle: 'Produção mecanizada em escala aliada à pesquisa agronómica e formação técnica.',
+    coverageLabel: 'Cobertura:',
+    blocosImageAlt: 'Equipa técnica e agricultores dos Blocos Compactos no campo',
+    workflowTitle: 'Como funciona o ciclo fechado',
+    workflowSubtitle: 'Quatro etapas integradas desde a entrega de insumos ao escoamento em Luanda.',
+    blocosMetrics: [
+      { value: '510', label: 'Agricultores cadastrados', detail: 'Modelo em ciclo fechado' },
+      { value: '850 ha', label: 'Área bruta integrada', detail: '120 ha de fomento intensivo' },
+      { value: '450', label: 'Empregos diretos', detail: 'Mais de 1.700 empregos indiretos' },
+      { value: '24.000 t', label: 'Meta de produção', detail: 'Volume anual previsto' },
+    ],
+  },
+  en: {
+    headingStart: 'Projects driving ',
+    headingHighlight: 'agribusiness in Angola',
+    subtitle: 'Discover Mitagro’s strategic projects combining own production with ongoing support for farming families.',
+    tabListAria: 'Select project',
+    fazendaImageAlt: 'Agricultural operations at Fazenda Victória',
+    specLocation: 'Location',
+    specHydro: 'Hydrography',
+    specCorridor: 'Logistics Corridor',
+    pillarsTitle: 'Operational pillars on the farm',
+    pillarsSubtitle: 'Large-scale mechanised production combined with agronomic research and technical training.',
+    coverageLabel: 'Coverage:',
+    blocosImageAlt: 'Blocos Compactos technical team and farmers in the field',
+    workflowTitle: 'How the closed cycle works',
+    workflowSubtitle: 'Four integrated stages from input delivery to distribution in Luanda.',
+    blocosMetrics: [
+      { value: '510', label: 'Registered farmers', detail: 'Closed-cycle model' },
+      { value: '850 ha', label: 'Gross integrated area', detail: '120 ha intensive development' },
+      { value: '450', label: 'Direct jobs', detail: 'Over 1,700 indirect jobs' },
+      { value: '24,000 t', label: 'Production target', detail: 'Projected annual volume' },
+    ],
+  },
+};
 
 export default function ProjectsSection() {
+  const { lang } = useLanguage();
+  const { fazendaVictoria, blocosCompactos } = useLocalizedData();
+  const c = copy[lang];
+  const { blocosMetrics } = c;
   const tabParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
   const initialTab = tabParam === 'blocos' || tabParam === 'pinduka' ? 'blocos' : 'fazenda';
 
@@ -68,14 +113,14 @@ export default function ProjectsSection() {
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-10">
           <div className="lg:col-span-7">
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 font-heading tracking-[-0.025em] leading-[1.12] max-w-xl">
-              Projetos que impulsionam o{' '}
-              <span className="text-agro-700">agronegócio em Angola</span>
+              {c.headingStart}
+              <span className="text-agro-700">{c.headingHighlight}</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-8">
             <p className="text-slate-600 text-[15px] sm:text-base leading-relaxed">
-              Conheça os projetos estratégicos da Mitagro que combinam produção própria com o fomento contínuo das famílias camponesas.
+              {c.subtitle}
             </p>
           </div>
         </div>
@@ -85,7 +130,7 @@ export default function ProjectsSection() {
           <div
             ref={tabsRef}
             role="tablist"
-            aria-label="Selecionar projeto"
+            aria-label={c.tabListAria}
             className="relative flex items-center gap-8 sm:gap-12 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {projectTabs.map((tab) => {
@@ -156,7 +201,7 @@ export default function ProjectsSection() {
                 <div className="rounded-2xl overflow-hidden bg-gradient-to-b from-[#F4F7F5] to-white border border-slate-200/80 p-8 sm:p-10 flex items-center justify-center aspect-[4/3] group">
                   <img
                     src="/SobreFVictoria.png"
-                    alt="Operação agrícola na Fazenda Victória"
+                    alt={c.fazendaImageAlt}
                     className="max-h-full w-auto object-contain animate-project-media group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     onError={(e) => {
                       e.target.src = '/FAZENDA.png';
@@ -170,7 +215,7 @@ export default function ProjectsSection() {
             <dl className="grid md:grid-cols-3 gap-8 py-9 border-y border-slate-200">
               <div className="space-y-1.5">
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-agro-700">
-                  Localização
+                  {c.specLocation}
                 </dt>
                 <dd className="text-sm sm:text-[15px] font-medium text-slate-800 leading-relaxed">
                   {fazendaVictoria.location}
@@ -178,7 +223,7 @@ export default function ProjectsSection() {
               </div>
               <div className="space-y-1.5 md:border-l md:border-slate-200 md:pl-8">
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-agro-700">
-                  Hidrografia
+                  {c.specHydro}
                 </dt>
                 <dd className="text-sm sm:text-[15px] font-medium text-slate-800 leading-relaxed">
                   {fazendaVictoria.borders}
@@ -186,7 +231,7 @@ export default function ProjectsSection() {
               </div>
               <div className="space-y-1.5 md:border-l md:border-slate-200 md:pl-8">
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-agro-700">
-                  Corredor Logístico
+                  {c.specCorridor}
                 </dt>
                 <dd className="text-sm sm:text-[15px] font-medium text-slate-800 leading-relaxed">
                   {fazendaVictoria.logisticsAdvantage}
@@ -198,10 +243,10 @@ export default function ProjectsSection() {
             <div className="space-y-6">
               <div>
                 <h4 className="text-xl sm:text-2xl font-bold text-slate-900 font-heading tracking-[-0.015em]">
-                  Pilares de atuação na fazenda
+                  {c.pillarsTitle}
                 </h4>
                 <p className="text-sm text-slate-500 mt-1">
-                  Produção mecanizada em escala aliada à pesquisa agronómica e formação técnica.
+                  {c.pillarsSubtitle}
                 </p>
               </div>
 
@@ -263,7 +308,7 @@ export default function ProjectsSection() {
                   {blocosCompactos.description}
                 </p>
                 <div className="pt-1 text-sm text-slate-700">
-                  <span className="text-slate-400 mr-2">Cobertura:</span>
+                  <span className="text-slate-400 mr-2">{c.coverageLabel}</span>
                   <strong className="font-semibold text-slate-900">{blocosCompactos.coverage}</strong>
                 </div>
               </div>
@@ -272,7 +317,7 @@ export default function ProjectsSection() {
                 <div className="rounded-2xl overflow-hidden bg-agro-950 aspect-[4/3] group shadow-[0_20px_50px_-24px_rgba(20,83,45,0.22)]">
                   <img
                     src="/images/A0046.jpg"
-                    alt="Equipa técnica e agricultores dos Blocos Compactos no campo"
+                    alt={c.blocosImageAlt}
                     className="w-full h-full object-cover animate-project-media group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                 </div>
@@ -301,10 +346,10 @@ export default function ProjectsSection() {
             <div className="space-y-6">
               <div>
                 <h4 className="text-xl sm:text-2xl font-bold text-slate-900 font-heading tracking-[-0.015em]">
-                  Como funciona o ciclo fechado
+                  {c.workflowTitle}
                 </h4>
                 <p className="text-sm text-slate-500 mt-1">
-                  Quatro etapas integradas desde a entrega de insumos ao escoamento em Luanda.
+                  {c.workflowSubtitle}
                 </p>
               </div>
 
